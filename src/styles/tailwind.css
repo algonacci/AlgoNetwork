@@ -1,0 +1,4 @@
+/* Same as the base.css @astrojs/tailwind used to inject on every page. */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
