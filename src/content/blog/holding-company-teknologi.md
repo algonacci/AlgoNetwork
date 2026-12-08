@@ -1,5 +1,5 @@
 ---
-title: Apa Itu Holding Company Teknologi dan Apa Manfaatnya untuk Klien?
+title: Apa Itu Holding Company Teknologi?
 description: Holding company teknologi menaungi beberapa unit bisnis yang masing-masing fokus pada satu bidang. Begini strukturnya dan manfaatnya untuk klien.
 date: 2026-12-08
 keyword: holding company teknologi indonesia
