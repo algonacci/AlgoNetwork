@@ -5,13 +5,25 @@ import Navbar from "../components/elements/Navbar.astro";
 
 export interface Props {
   title: string;
+  description?: string;
+  canonical?: string;
+  ogType?: "website" | "article";
+  ogImage?: string;
+  lang?: "en" | "id";
 }
 
-const { title } = Astro.props;
+const {
+  title,
+  description = "Algo Network Indonesia is a Jakarta-based holding company. Its business units Braincore, Megalogic, Omniflow, Orvix, Revolta and Bizzagi deliver AI, software, ERP, cloud, IT and digital marketing solutions.",
+  canonical = "https://algonetwork.id/",
+  ogType = "website",
+  ogImage = "https://algonetwork.id/images/banner.png",
+  lang = "en",
+} = Astro.props;
 ---
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -25,47 +37,48 @@ const { title } = Astro.props;
     />
 
     <!-- Primary Meta Tags -->
-    <title>Algo Network Indonesia - A Palugada Company</title>
-    <meta name="title" content="Algo Network Indonesia - A Palugada Company" />
+    <title>{title}</title>
+    <meta name="title" content={title} />
     <meta
       name="description"
-      content="Algo Network Indonesia is a Jakarta-based holding company. Its business units Braincore, Megalogic, Omniflow, Orvix, Revolta and Bizzagi deliver AI, software, ERP, cloud, IT and digital marketing solutions."
+      content={description}
     />
-    <link rel="canonical" href="https://algonetwork.id/" />
+    <link rel="canonical" href={canonical} />
     <meta name="robots" content="index, follow, max-image-preview:large" />
 
     <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="Algo Network Indonesia" />
-    <meta property="og:url" content="https://algonetwork.id/" />
+    <meta property="og:url" content={canonical} />
     <meta
       property="og:title"
-      content="Algo Network Indonesia - A Palugada Company"
+      content={title}
     />
     <meta
       property="og:description"
-      content="Algo Network Indonesia is a Jakarta-based holding company. Its business units Braincore, Megalogic, Omniflow, Orvix, Revolta and Bizzagi deliver AI, software, ERP, cloud, IT and digital marketing solutions."
+      content={description}
     />
     <meta
       property="og:image"
-      content="https://algonetwork.id/images/banner.png"
+      content={ogImage}
     />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content="https://algonetwork.id/" />
+    <meta name="twitter:url" content={canonical} />
     <meta
       name="twitter:title"
-      content="Algo Network Indonesia - A Palugada Company"
+      content={title}
     />
     <meta
       name="twitter:description"
-      content="Algo Network Indonesia is a Jakarta-based holding company. Its business units Braincore, Megalogic, Omniflow, Orvix, Revolta and Bizzagi deliver AI, software, ERP, cloud, IT and digital marketing solutions."
+      content={description}
     />
     <meta
       name="twitter:image"
-      content="https://algonetwork.id/images/banner.png"
+      content={ogImage}
     />
+    <slot name="head" />
     <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@type": "Organization",

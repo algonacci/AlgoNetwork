@@ -1,0 +1,131 @@
+---
+import { getCollection, render } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import Container from "../../components/shared/Container.astro";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blog");
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const canonical = `https://algonetwork.id/blog/${post.id}`;
+const coverSrc = (url: string, width: number) =>
+  `${url}&w=${width}&q=75&auto=format&fit=crop&ar=16:9`;
+const formatDate = (date: Date) =>
+  date.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+
+const others = (await getCollection("blog")).filter((item) => item.id !== post.id).slice(0, 3);
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": `${canonical}#article`,
+  headline: post.data.title,
+  description: post.data.description,
+  url: canonical,
+  mainEntityOfPage: canonical,
+  ...(post.data.cover ? { image: coverSrc(post.data.cover, 1200) } : {}),
+  inLanguage: "id-ID",
+  datePublished: post.data.date.toISOString().slice(0, 10),
+  dateModified: (post.data.updated ?? post.data.date).toISOString().slice(0, 10),
+  keywords: post.data.keyword,
+  author: { "@type": "Organization", name: "Algo Network Indonesia", url: "https://algonetwork.id/" },
+  publisher: { "@type": "Organization", name: "Algo Network Indonesia", url: "https://algonetwork.id/", logo: "https://algonetwork.id/logos/logo.png" },
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://algonetwork.id/" },
+    { "@type": "ListItem", position: 2, name: "Blog", item: "https://algonetwork.id/blog" },
+    { "@type": "ListItem", position: 3, name: post.data.title, item: canonical },
+  ],
+};
+---
+
+<Layout
+  title={`${post.data.title} — Algo Network Indonesia`}
+  description={post.data.description}
+  canonical={canonical}
+  ogType="article"
+  ogImage={post.data.cover ? coverSrc(post.data.cover, 1200) : undefined}
+  lang="id"
+>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(articleSchema)} />
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(breadcrumbSchema)} />
+  {post.data.updated && <meta slot="head" property="article:modified_time" content={post.data.updated.toISOString().slice(0, 10)} />}
+  <meta slot="head" property="article:published_time" content={post.data.date.toISOString().slice(0, 10)} />
+
+  <article class="relative pt-32 lg:pt-36 pb-16">
+    <Container className="max-w-3xl">
+      <nav aria-label="Breadcrumb" class="text-sm text-heading-3">
+        <a href="/" class="hover:text-heading-1">Home</a> / <a href="/blog" class="hover:text-heading-1">Blog</a>
+      </nav>
+      <h1 class="mt-6 text-3xl/tight sm:text-4xl/tight font-bold text-heading-1">{post.data.title}</h1>
+      <p class="mt-4 text-sm text-heading-3">
+        Tim Algo Network · <time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time>
+      </p>
+      {
+        post.data.cover && (
+          <figure class="mt-8">
+            <img
+              src={coverSrc(post.data.cover, 1200)}
+              srcset={`${coverSrc(post.data.cover, 720)} 720w, ${coverSrc(post.data.cover, 1200)} 1200w, ${coverSrc(post.data.cover, 1800)} 1800w`}
+              sizes="(min-width: 768px) 720px, 100vw"
+              width={1200}
+              height={675}
+              alt={post.data.cover_alt ?? post.data.title}
+              fetchpriority="high"
+              class="aspect-video w-full rounded-3xl border border-box-border object-cover"
+            />
+            <figcaption class="mt-2 text-xs text-heading-3">
+              Foto oleh <a href={post.data.cover_author_url} target="_blank" rel="noopener noreferrer" class="underline underline-offset-2">{post.data.cover_author}</a> di <a href={post.data.cover_source_url} target="_blank" rel="noopener noreferrer" class="underline underline-offset-2">Unsplash</a>
+            </figcaption>
+          </figure>
+        )
+      }
+      <div class="article-body mt-10 text-heading-2">
+        <Content />
+      </div>
+    </Container>
+  </article>
+
+  {
+    others.length > 0 && (
+      <aside aria-label="Artikel lain" class="pb-24">
+        <Container className="max-w-3xl border-t border-box-border pt-10">
+          <h2 class="text-xl font-bold text-heading-1">Artikel lain</h2>
+          <ul class="mt-4 space-y-3">
+            {others.map((item) => (
+              <li>
+                <a href={`/blog/${item.id}`} class="font-semibold text-primary hover:underline">
+                  {item.data.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </aside>
+    )
+  }
+</Layout>
+
+<style is:global>
+  .article-body { line-height: 1.8; font-size: 1.0625rem; }
+  .article-body > * + * { margin-top: 1.25rem; }
+  .article-body h2 { margin-top: 2.75rem; font-size: 1.75rem; font-weight: 700; line-height: 1.3; color: rgb(var(--heading-1)); }
+  .article-body h3 { margin-top: 2rem; font-size: 1.3rem; font-weight: 700; color: rgb(var(--heading-1)); }
+  .article-body strong { color: rgb(var(--heading-1)); }
+  .article-body a { color: #FF6431; text-decoration: underline; text-underline-offset: 4px; }
+  .article-body ul { list-style: disc; padding-left: 1.5rem; }
+  .article-body ol { list-style: decimal; padding-left: 1.5rem; }
+  .article-body li + li { margin-top: 0.5rem; }
+  .article-body code { font-size: 0.9em; background: rgb(255 255 255 / 0.08); border-radius: 0.375rem; padding: 0.1rem 0.35rem; }
+  .article-body pre { overflow-x: auto; border: 1px solid rgb(var(--box-border)); border-radius: 1rem; padding: 1.25rem; font-size: 0.875rem; line-height: 1.7; }
+  .article-body pre code { background: none; padding: 0; }
+  .article-body blockquote { border-left: 3px solid #FF6431; padding-left: 1rem; font-style: italic; }
+</style>
