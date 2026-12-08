@@ -1,5 +1,5 @@
 ---
-title: Mengenal Enam Unit Bisnis Algo Network Indonesia
+title: Enam Unit Bisnis Algo Network Indonesia
 description: Algo Network Indonesia adalah holding company di Jakarta dengan enam unit bisnis, dari riset AI dan software house sampai ERP, cloud, managed IT, dan digital marketing.
 date: 2026-12-08
 keyword: algo network indonesia
