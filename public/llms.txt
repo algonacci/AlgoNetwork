@@ -1,0 +1,22 @@
+# Algo Network Indonesia
+
+> Perusahaan induk berbasis di Jakarta dengan unit usaha di bidang AI, pengembangan software, ERP, cloud, managed IT, dan pemasaran digital.
+
+## Unit usaha
+
+- [Braincore](https://braincore.id/): Konsultasi AI, machine learning, dan IoT.
+- [Megalogic](https://megalogic.id/): Pengembangan aplikasi web, aplikasi mobile, dan landing page.
+- [Omniflow](https://omniflow.id/): ERP dan sistem manajemen bisnis.
+- [Orvix](https://orvix.id/): Cloud platform untuk developer dan layanan infrastruktur enterprise.
+- [Revolta](https://revolta.id/): Managed IT services.
+- [Bizzagi](https://bizzagi.com/): Digital marketing.
+
+## Halaman penting
+
+- [Beranda dan unit usaha](https://algonetwork.id/)
+- [Blog](https://algonetwork.id/blog)
+
+## Artikel blog
+
+- [Holding company teknologi](https://algonetwork.id/blog/holding-company-teknologi)
+- [Unit bisnis Algo Network](https://algonetwork.id/blog/unit-bisnis-algo-network)

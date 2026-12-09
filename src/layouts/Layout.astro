@@ -12,9 +12,11 @@ export interface Props {
   lang?: "en" | "id";
 }
 
+const organizationDescription = "Algo Network Indonesia is a Jakarta-based holding company. Its business units Braincore, Megalogic, Omniflow, Orvix, Revolta and Bizzagi deliver AI, software, ERP, cloud, IT and digital marketing solutions.";
+
 const {
   title,
-  description = "Algo Network Indonesia is a Jakarta-based holding company. Its business units Braincore, Megalogic, Omniflow, Orvix, Revolta and Bizzagi deliver AI, software, ERP, cloud, IT and digital marketing solutions.",
+  description = organizationDescription,
   canonical = "https://algonetwork.id/",
   ogType = "website",
   ogImage = "https://algonetwork.id/images/banner.png",
@@ -82,17 +84,19 @@ const {
     <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@type": "Organization",
+      "@id": "https://algonetwork.id/#organization",
+      description: organizationDescription,
       name: "Algo Network Indonesia",
       url: "https://algonetwork.id/",
       logo: "https://algonetwork.id/logos/logo.png",
       address: { "@type": "PostalAddress", addressLocality: "Jakarta", addressCountry: "ID" },
       subOrganization: [
-        { "@type": "Organization", name: "Braincore", url: "https://braincore.id/" },
-        { "@type": "Organization", name: "Megalogic", url: "https://megalogic.id/" },
-        { "@type": "Organization", name: "Omniflow", url: "https://omniflow.id/" },
-        { "@type": "Organization", name: "Orvix", url: "https://orvix.id/" },
-        { "@type": "Organization", name: "Revolta", url: "https://revolta.id/" },
-        { "@type": "Organization", name: "Bizzagi", url: "https://bizzagi.com/" },
+        { "@type": "Organization", name: "Braincore.id", url: "https://braincore.id/", "@id": "https://braincore.id/#organization" },
+        { "@type": "Organization", name: "Megalogic", url: "https://megalogic.id/", "@id": "https://megalogic.id/#organization" },
+        { "@type": "Organization", name: "Omniflow.id", url: "https://omniflow.id/", "@id": "https://omniflow.id/#organization" },
+        { "@type": "Organization", name: "Orvix.id", url: "https://orvix.id/", "@id": "https://orvix.id/#organization" },
+        { "@type": "Organization", name: "Revolta.id", url: "https://revolta.id/", "@id": "https://revolta.id/#organization" },
+        { "@type": "Organization", name: "Bizzagi", url: "https://bizzagi.com/", "@id": "https://bizzagi.com/#organization" },
       ],
     })} />
   </head>

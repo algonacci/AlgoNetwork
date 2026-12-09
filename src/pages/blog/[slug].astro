@@ -32,8 +32,8 @@ const articleSchema = {
   datePublished: post.data.date.toISOString().slice(0, 10),
   dateModified: (post.data.updated ?? post.data.date).toISOString().slice(0, 10),
   keywords: post.data.keyword,
-  author: { "@type": "Organization", name: "Algo Network Indonesia", url: "https://algonetwork.id/" },
-  publisher: { "@type": "Organization", name: "Algo Network Indonesia", url: "https://algonetwork.id/", logo: "https://algonetwork.id/logos/logo.png" },
+  author: { "@id": "https://algonetwork.id/#organization" },
+  publisher: { "@id": "https://algonetwork.id/#organization" },
 };
 
 const breadcrumbSchema = {
