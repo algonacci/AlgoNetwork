@@ -12,11 +12,11 @@ export interface Props {
   lang?: "en" | "id";
 }
 
-const organizationDescription = "Algo Network Indonesia is a Jakarta-based holding company. Its business units Braincore, Megalogic, Omniflow, Orvix, Revolta and Bizzagi deliver AI, software, ERP, cloud, IT and digital marketing solutions.";
+const defaultDescription = "Algo Network Indonesia is a Jakarta-based holding company. Its business units Braincore, Megalogic, Omniflow, Orvix, Revolta and Bizzagi deliver AI, software, ERP, cloud, IT and digital marketing solutions.";
 
 const {
   title,
-  description = organizationDescription,
+  description = defaultDescription,
   canonical = "https://algonetwork.id/",
   ogType = "website",
   ogImage = "https://algonetwork.id/images/banner.png",
@@ -85,7 +85,7 @@ const {
       "@context": "https://schema.org",
       "@type": "Organization",
       "@id": "https://algonetwork.id/#organization",
-      description: organizationDescription,
+      description: "Perusahaan induk berbasis di Jakarta dengan unit usaha di bidang AI, pengembangan software, ERP, cloud, managed IT, dan pemasaran digital.",
       name: "Algo Network Indonesia",
       url: "https://algonetwork.id/",
       logo: "https://algonetwork.id/logos/logo.png",
