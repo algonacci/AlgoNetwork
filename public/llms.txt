@@ -15,6 +15,7 @@
 
 - [Braincore untuk Proyek AI dan IoT](https://algonetwork.id/unit/braincore)
 - [Megalogic, Aplikasi Web dan Mobile](https://algonetwork.id/unit/megalogic)
+- [Omniflow dan Modul ERP Bisnis](https://algonetwork.id/unit/omniflow)
 
 ## Halaman penting
 
