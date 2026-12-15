@@ -1,5 +1,5 @@
 ---
-import Button from "../shared/Button.astro";
+import BtnLink from "../shared/BtnLink.astro";
 import Container from "../shared/Container.astro";
 import Paragraph from "../shared/Paragraph.astro";
 ---
@@ -44,28 +44,19 @@ import Paragraph from "../shared/Paragraph.astro";
         <h2
           class="text-3xl/tight sm:text-4xl/tight md:text-5xl/tight font-bold text-heading-1"
         >
-          Quick Start your
-          <br />
-          <span
-            class="text-transparent bg-clip-text bg-gradient-to-br from-yellow-600 from-20% via-primary via-30% to-orange-200"
-            >Digital Transformation</span
-          >
-          <br />
-          now
+          Contact Algo Network Indonesia
         </h2>
-        <Paragraph className={"pt-10"}>
-          Embark on a journey of innovation and growth with us.
+        <Paragraph className="pt-6">
+          Tell us what you need and which business unit you would like to reach.
         </Paragraph>
 
         <div class="mx-auto max-w-md sm:max-w-xl pt-10">
-          <Button variant={"primary"}>
-            <span class="text-white relative z-[5]">
-              <a
-                href="https://api.whatsapp.com/send?phone=6281299851190&text=Halo, dengan Algo Network? Saya ingin konsultasi perihal proyek saya"
-                target="_blank">Get In Touch</a
-              >
-            </span>
-          </Button>
+          <BtnLink
+            variant="primary"
+            className="inline-flex items-center"
+            text="Contact us on WhatsApp"
+            href={"https://api.whatsapp.com/send?phone=6281299851190&text=Halo, dengan Algo Network? Saya ingin konsultasi perihal proyek saya"}
+          />
         </div>
       </div>
     </div>
