@@ -35,4 +35,10 @@
         <changefreq>monthly</changefreq>
         <priority>0.70</priority>
     </url>
+    <url>
+        <loc>https://algonetwork.id/unit/braincore</loc>
+        <lastmod>2026-12-15T00:00:00+00:00</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.80</priority>
+    </url>
 </urlset>
