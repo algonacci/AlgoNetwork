@@ -31,6 +31,7 @@
 - [Unit bisnis Algo Network](https://algonetwork.id/blog/unit-bisnis-algo-network)
 - [Cloud dan Managed IT dalam Grup Teknologi](https://algonetwork.id/blog/cloud-dan-managed-it)
 - [Pengembangan Aplikasi dan ERP untuk Bisnis](https://algonetwork.id/blog/pengembangan-aplikasi-dan-erp)
+- [Braincore dan Megalogic, Unit AI dan Software](https://algonetwork.id/blog/unit-ai-dan-software)
 
 ## Profil resmi
 
