@@ -2,6 +2,7 @@
 import "../styles/tailwind.css";
 import Footer from "../components/elements/Footer.astro";
 import Navbar from "../components/elements/Navbar.astro";
+import { businessUnits, group, unitOrganization } from "../data/businessUnits";
 
 export interface Props {
   title: string;
@@ -83,22 +84,20 @@ const {
     <slot name="head" />
     <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
-      "@type": "Organization",
-      "@id": "https://algonetwork.id/#organization",
+      ...group,
+      alternateName: ["Algo Network", "AlgoNetwork"],
       description: "Perusahaan induk berbasis di Jakarta dengan unit usaha di bidang AI, pengembangan software, ERP, cloud, managed IT, dan pemasaran digital.",
-      name: "Algo Network Indonesia",
-      url: "https://algonetwork.id/",
       logo: "https://algonetwork.id/logos/logo.png",
-      address: { "@type": "PostalAddress", addressLocality: "Jakarta", addressCountry: "ID" },
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Jl. Letjen S. Parman No. 28, Grogol Petamburan",
+        addressLocality: "Jakarta Barat",
+        addressRegion: "DKI Jakarta",
+        postalCode: "11470",
+        addressCountry: "ID",
+      },
       sameAs: ["https://www.instagram.com/algonetwork", "https://www.linkedin.com/company/algo-network"],
-      subOrganization: [
-        { "@type": "Organization", name: "Braincore.id", url: "https://braincore.id/", "@id": "https://braincore.id/#organization" },
-        { "@type": "Organization", name: "Megalogic", url: "https://megalogic.id/", "@id": "https://megalogic.id/#organization" },
-        { "@type": "Organization", name: "Omniflow.id", url: "https://omniflow.id/", "@id": "https://omniflow.id/#organization" },
-        { "@type": "Organization", name: "Orvix.id", url: "https://orvix.id/", "@id": "https://orvix.id/#organization" },
-        { "@type": "Organization", name: "Revolta.id", url: "https://revolta.id/", "@id": "https://revolta.id/#organization" },
-        { "@type": "Organization", name: "Bizzagi", url: "https://bizzagi.com/", "@id": "https://bizzagi.com/#organization" },
-      ],
+      subOrganization: businessUnits.map(unitOrganization),
     })} />
   </head>
   <body class="overflow-hidden overflow-y-auto bg-body">
