@@ -3,15 +3,17 @@ import { getCollection } from "astro:content";
 import Container from "../shared/Container.astro";
 import FooterNav from "../shared/FooterNav.astro";
 import { businessUnits, group } from "../../data/businessUnits";
+import { getProfiles } from "../../data/profiles";
 
 const id = Astro.props.lang === "id";
 const posts = (await getCollection("blog"))
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime() || b.id.localeCompare(a.id))
   .slice(0, 4)
   .map((post) => ({ itemText: post.data.title, itemLink: `/blog/${post.id}` }));
+const profiles = await getProfiles();
 const units = businessUnits.map((unit) => ({
   itemText: unit.title,
-  itemLink: unit.businessUrl,
+  itemLink: profiles.find((profile) => profile.unit.slug === unit.slug)?.path ?? unit.businessUrl,
 }));
 ---
 

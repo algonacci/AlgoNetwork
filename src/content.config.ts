@@ -17,4 +17,13 @@ const blog = defineCollection({
   }),
 });
 
-export const collections = { blog };
+const unit = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/unit" }),
+  schema: z.object({
+    title: z.string().max(35),
+    description: z.string().max(155),
+    intro: z.string(),
+  }),
+});
+
+export const collections = { blog, unit };

@@ -1,0 +1,85 @@
+---
+import { render } from "astro:content";
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import Layout from "../../layouts/Layout.astro";
+import Container from "../../components/shared/Container.astro";
+import { group, unitOrganization } from "../../data/businessUnits";
+import { getProfiles } from "../../data/profiles";
+
+export const getStaticPaths = (async () =>
+  (await getProfiles()).map((profile) => ({
+    params: { slug: profile.entry.id },
+    props: profile,
+  }))) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { entry, unit, path } = Astro.props;
+const { Content } = await render(entry);
+const { title, description, intro } = entry.data;
+const canonical = new URL(path, group.url).href;
+const organization = {
+  "@context": "https://schema.org",
+  ...unitOrganization(unit),
+  description,
+  mainEntityOfPage: canonical,
+  parentOrganization: group,
+};
+const breadcrumb = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Beranda", item: group.url },
+    { "@type": "ListItem", position: 2, name: unit.title, item: canonical },
+  ],
+};
+---
+
+<Layout title={`${title} | ${group.name}`} description={description} canonical={canonical} lang="id">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(organization).replace(/</g, "\\u003c")} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumb)} />
+  <main class="pt-28 pb-8 sm:pt-36 text-heading-2">
+    <Container>
+      <div class="mx-auto max-w-5xl">
+        <nav aria-label="Jejak halaman" class="flex flex-wrap items-center gap-x-3 text-sm text-heading-3">
+          <a href="/" class="py-3 underline underline-offset-4 hover:text-primary">Beranda</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{unit.title}</span>
+        </nav>
+        <div class="mt-8 grid items-start gap-y-10 gap-x-14 lg:grid-cols-[15rem_minmax(0,1fr)]">
+          <div class="lg:sticky lg:top-10">
+            <div class="flex items-center gap-4 lg:block">
+              <img src={unit.iconSrc} alt="" width="64" height="64"
+                class="size-14 lg:size-16 rounded-xl bg-orange-500 p-3 object-contain" />
+              <h1 class="lg:mt-5 text-3xl sm:text-4xl font-bold text-heading-1">{unit.title}</h1>
+            </div>
+            <a class="mt-4 inline-flex items-center min-h-11 text-primary font-semibold underline underline-offset-4 hover:text-white"
+              href={organization.url}>Kunjungi {new URL(organization.url).hostname}</a>
+          </div>
+          <article>
+            <p class="text-xl leading-relaxed text-heading-1">{intro}</p>
+            <div class="profile mt-8 text-lg leading-relaxed">
+              <Content />
+            </div>
+            <a href="/#services" class="mt-12 block border-t border-slate-700 py-5 font-semibold text-primary underline underline-offset-4 hover:text-white">
+              Lihat semua unit Algo Network Indonesia
+            </a>
+          </article>
+        </div>
+      </div>
+    </Container>
+  </main>
+</Layout>
+
+<style>
+  .profile :global(h2) {
+    font-size: 1.5rem;
+    line-height: 1.35;
+    font-weight: 700;
+    color: rgb(var(--heading-1));
+    margin-top: 2.5rem;
+    text-wrap: balance;
+  }
+  .profile :global(p) { margin-top: 1.25rem; }
+  .profile :global(a) { color: #ff6431; text-decoration: underline; text-underline-offset: 4px; }
+  .profile :global(a:hover) { color: white; }
+</style>
