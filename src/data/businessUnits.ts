@@ -1,44 +1,72 @@
+export const group = {
+  "@type": "Organization",
+  "@id": "https://algonetwork.id/#organization",
+  name: "Algo Network Indonesia",
+  url: "https://algonetwork.id/",
+} as const;
+
 export const businessUnits = [
   {
+    slug: "braincore",
     title: "Braincore",
+    name: "Braincore.id",
     description:
-      "A research lab focusing on high technology like AI, IoT, Blockchain, Networking Engineering and Cyber Security to increase the quality of life",
+      "AI consulting, machine learning models and connected devices for businesses and research teams.",
     iconSrc: "/logos/Braincore.png",
     businessUrl: "https://braincore.id",
   },
   {
+    slug: "megalogic",
     title: "Megalogic",
+    name: "Megalogic",
     description:
-      "A typical software house that create application on Frontend, Backend, and Mobile, while also providing Quality Assurance and product delivery solutions",
+      "Custom web and mobile applications, landing pages and integration with existing CRM and content management systems.",
     iconSrc: "/logos/WHITE_LOGOMARK.png",
     businessUrl: "https://megalogic.id",
   },
   {
-    title: "BIZZAGI",
+    slug: "bizzagi",
+    title: "Bizzagi",
+    name: "Bizzagi",
     description:
-      "An agency that handle various services like Digital Campaign, Ads, SEO, Content Creation, Marketplace Optimization, and Market Research",
+      "Digital marketing for businesses, including social media management, advertising, content production and SEO.",
     iconSrc: "/logos/BIZZAGI.png",
     businessUrl: "https://bizzagi.com",
   },
   {
+    slug: "omniflow",
     title: "Omniflow",
+    name: "Omniflow.id",
     description:
-      "An integrated ERP platform with modular solutions for HRIS, accounting, sales, purchasing, inventory, asset management, and other business operations",
+      "An ERP platform for managing sales, purchasing, inventory, accounting, point of sale and employee records.",
     iconSrc: "/logos/omniflow.png",
     businessUrl: "https://omniflow.id",
   },
   {
+    slug: "revolta",
     title: "Revolta",
+    name: "Revolta.id",
     description:
-      "A managed IT services provider helping businesses with network, server & cloud, cybersecurity, helpdesk, backup & disaster recovery, and IT monitoring",
+      "Managed IT services for offices and businesses, covering networks, servers, monitoring, helpdesk and data recovery.",
     iconSrc: "/logos/revolta.svg",
     businessUrl: "https://revolta.id",
   },
   {
+    slug: "orvix",
     title: "Orvix",
+    name: "Orvix.id",
     description:
-      "A managed service provider for cloud and infrastructure — VPS, hosting, DevOps CI/CD, backup & DR, monitoring, security, private & hybrid cloud",
+      "AI Gateway and data APIs for developers, plus cloud migration and infrastructure management for enterprises.",
     iconSrc: "/logos/orvix.svg",
     businessUrl: "https://orvix.id",
   },
 ] as const;
+
+export function unitOrganization(unit: (typeof businessUnits)[number]) {
+  return {
+    "@type": "Organization",
+    "@id": `${unit.businessUrl}/#organization`,
+    name: unit.name,
+    url: `${unit.businessUrl}/`,
+  };
+}

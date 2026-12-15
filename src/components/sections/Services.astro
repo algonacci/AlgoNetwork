@@ -4,28 +4,37 @@ import Container from "../shared/Container.astro";
 import Paragraph from "../shared/Paragraph.astro";
 import Title from "../shared/Title.astro";
 import { businessUnits } from "../../data/businessUnits";
+import { getProfiles } from "../../data/profiles";
+
+const profiles = await getProfiles();
 ---
 
 <section id="services">
-  <Container className="space-y-10 md:sapce-y-12">
+  <Container className="space-y-10 md:space-y-12">
     <div class="text-center max-w-3xl mx-auto space-y-4">
       <Title>Our Business Units</Title>
       <Paragraph>
-        There are several business units that offer different products and
-        services.
+        Read each unit’s profile in Indonesian or visit its official website.
       </Paragraph>
     </div>
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
       {
-        businessUnits.map((service, index) => (
-          <a href={service.businessUrl} target="_blank">
+        businessUnits.map((service) => {
+          const profile = profiles.find(({ unit }) => unit.slug === service.slug);
+          return (
             <Service title={service.title} description={service.description}>
-              <span slot="icon">
-                <img src={service.iconSrc} alt="" class="w-8 h-8" />
-              </span>
+              <img slot="icon" src={service.iconSrc} alt="" width="32" height="32" class="w-8 h-8 object-contain" />
+              {profile && (
+                <a href={profile.path} lang="id" hreflang="id" class="inline-flex items-center min-h-11 font-semibold text-primary underline underline-offset-4 hover:text-white">
+                  Profil {service.title}
+                </a>
+              )}
+              <a href={service.businessUrl} class="inline-flex items-center min-h-11 text-heading-3 underline underline-offset-4 hover:text-white">
+                {new URL(service.businessUrl).hostname}
+              </a>
             </Service>
-          </a>
-        ))
+          );
+        })
       }
     </div>
   </Container>
