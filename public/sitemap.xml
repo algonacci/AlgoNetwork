@@ -1,13 +1,13 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
         <loc>https://algonetwork.id/</loc>
-        <lastmod>2026-12-15T00:00:00+00:00</lastmod>
+        <lastmod>2026-12-17T00:00:00+00:00</lastmod>
         <changefreq>daily</changefreq>
         <priority>1.00</priority>
     </url>
     <url>
         <loc>https://algonetwork.id/blog</loc>
-        <lastmod>2026-12-15T00:00:00+00:00</lastmod>
+        <lastmod>2026-12-17T00:00:00+00:00</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.80</priority>
     </url>
@@ -86,6 +86,36 @@
     <url>
         <loc>https://algonetwork.id/blog/contoh-holding-brand-teknologi</loc>
         <lastmod>2026-12-15T00:00:00+00:00</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.70</priority>
+    </url>
+    <url>
+        <loc>https://algonetwork.id/blog/uji-ai-sortir-buah</loc>
+        <lastmod>2026-12-17T00:00:00+00:00</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.70</priority>
+    </url>
+    <url>
+        <loc>https://algonetwork.id/blog/promosi-pameran-dan-jadwal-demo</loc>
+        <lastmod>2026-12-17T00:00:00+00:00</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.70</priority>
+    </url>
+    <url>
+        <loc>https://algonetwork.id/blog/erp-dan-api-wilayah</loc>
+        <lastmod>2026-12-17T00:00:00+00:00</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.70</priority>
+    </url>
+    <url>
+        <loc>https://algonetwork.id/blog/kasir-cabang-baru</loc>
+        <lastmod>2026-12-17T00:00:00+00:00</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.70</priority>
+    </url>
+    <url>
+        <loc>https://algonetwork.id/blog/serah-terima-aplikasi</loc>
+        <lastmod>2026-12-17T00:00:00+00:00</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.70</priority>
     </url>
