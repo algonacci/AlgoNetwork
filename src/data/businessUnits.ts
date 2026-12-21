@@ -60,6 +60,15 @@ export const businessUnits = [
     iconSrc: "/logos/orvix.svg",
     businessUrl: "https://orvix.id",
   },
+  {
+    slug: "ironline",
+    title: "Ironline",
+    name: "Ironline.id",
+    description:
+      "Independent full-spectrum cybersecurity covering penetration testing, threat monitoring, cloud hardening, and ISO 27001 or UU PDP readiness.",
+    iconSrc: "/logos/ironline.svg",
+    businessUrl: "https://ironline.id",
+  },
 ] as const;
 
 export function unitOrganization(unit: (typeof businessUnits)[number]) {

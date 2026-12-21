@@ -1,6 +1,6 @@
 # Algo Network Indonesia
 
-> Perusahaan induk berbasis di Jakarta dengan unit usaha di bidang AI, pengembangan software, ERP, cloud, managed IT, dan pemasaran digital.
+> Perusahaan induk berbasis di Jakarta dengan unit usaha di bidang AI, pengembangan software, ERP, cloud, managed IT, keamanan siber, dan pemasaran digital.
 
 ## Unit usaha
 
@@ -10,6 +10,7 @@
 - [Orvix](https://orvix.id/): Cloud platform untuk developer dan layanan infrastruktur enterprise.
 - [Revolta](https://revolta.id/): Managed IT services.
 - [Bizzagi](https://bizzagi.com/): Digital marketing.
+- [Ironline](https://ironline.id/): Keamanan siber menyeluruh (pentest, SOC/MDR, cloud hardening, ISO 27001, dan UU PDP).
 
 ## Profil unit dalam grup
 
@@ -19,6 +20,7 @@
 - [Orvix Cloud dan AI Gateway](https://algonetwork.id/unit/orvix)
 - [Revolta dan Managed IT Services](https://algonetwork.id/unit/revolta)
 - [Bizzagi dan Pemasaran Digital](https://algonetwork.id/unit/bizzagi)
+- [Ironline dan Layanan Keamanan Siber](https://algonetwork.id/unit/ironline)
 
 ## Halaman penting
 
