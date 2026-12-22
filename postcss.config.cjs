@@ -2,7 +2,6 @@
 // does not support Astro 6+ (Astro 7 is needed for a clean npm audit).
 module.exports = {
   plugins: {
-    tailwindcss: {},
-    autoprefixer: {},
+    '@tailwindcss/postcss': {},
   },
 };
