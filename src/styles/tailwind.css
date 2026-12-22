@@ -1,29 +1,50 @@
-/* Same as the base.css @astrojs/tailwind used to inject on every page. */
-@import 'tailwindcss';
+@import 'tailwindcss' source('../');
 
 @custom-variant dark (&:is(.dark *));
+/* Tailwind 3 applied hover on touch screens too; v4 limits it to (hover: hover). */
+@custom-variant hover (&:hover);
 
+/* Breakpoints stay in px so the custom 880px one sorts correctly and layouts switch at the same widths as before. */
 @theme {
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-midmd: 880px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+
+  --font-sans: 'Raleway', sans-serif;
+
+  --color-primary: #ff6431;
+
+  /* Tailwind 3 hex values; v4's oklch palette renders more saturated on wide-gamut screens. */
+  --color-gray-100: #f3f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d1d5db;
+  --color-gray-900: #111827;
+  --color-gray-950: #030712;
+  --color-green-400: #4ade80;
+  --color-green-500: #22c55e;
+  --color-orange-200: #fed7aa;
+  --color-orange-300: #fdba74;
+  --color-orange-400: #fb923c;
+  --color-orange-500: #f97316;
+  --color-slate-500: #64748b;
+  --color-slate-700: #334155;
+}
+
+/* Resolved where the utility is used, like Tailwind 3, because the variables change under .dark. */
+@theme inline {
   --color-body: rgb(var(--color-bg));
   --color-box-bg: rgb(var(--color-box));
   --color-box-shadow: rgb(var(--box-sd));
   --color-box-border: rgb(var(--box-border));
-  --color-primary: #ff6431;
   --color-heading-1: rgb(var(--heading-1));
   --color-heading-2: rgb(var(--heading-2));
   --color-heading-3: rgb(var(--heading-3));
-
-  --breakpoint-midmd: 880px;
 }
 
-/*
-  The default border color has changed to `currentcolor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
-
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
-*/
+/* Tailwind 3 preflight defaults that v4 dropped. */
 @layer base {
   *,
   ::after,
@@ -31,5 +52,10 @@
   ::backdrop,
   ::file-selector-button {
     border-color: var(--color-gray-200, currentcolor);
+  }
+
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
   }
 }
