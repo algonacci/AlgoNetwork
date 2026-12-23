@@ -21,7 +21,7 @@ export const businessUnits = [
     name: "Megalogic",
     description:
       "Custom web and mobile applications, landing pages and integration with existing CRM and content management systems.",
-    iconSrc: "/logos/WHITE_LOGOMARK.png",
+    iconSrc: "/logos/megalogic-white.svg",
     businessUrl: "https://megalogic.id",
   },
   {
@@ -30,7 +30,7 @@ export const businessUnits = [
     name: "Bizzagi",
     description:
       "Digital marketing for businesses, including social media management, advertising, content production and SEO.",
-    iconSrc: "/logos/BIZZAGI.png",
+    iconSrc: "/logos/bizzagi-white.svg",
     businessUrl: "https://bizzagi.com",
   },
   {
@@ -39,7 +39,7 @@ export const businessUnits = [
     name: "Omniflow.id",
     description:
       "An ERP platform for managing sales, purchasing, inventory, accounting, point of sale and employee records.",
-    iconSrc: "/logos/omniflow.png",
+    iconSrc: "/logos/omniflow-white.svg",
     businessUrl: "https://omniflow.id",
   },
   {
