@@ -1,15 +1,15 @@
 ---
 const teamMembers = [
-  { name: "Eric Julianto", position: "Director", imageUrl: "/images/teams/eric.jpeg" },
-  { name: "Denis Setiawan", position: "Product Officer", imageUrl: "/images/teams/denis.webp" },
-  { name: "Alifio Wibowo", position: "Marketing Officer", imageUrl: "/images/teams/alifio.webp" },
-  { name: "Dian Alhusari", position: "Operational Officer", imageUrl: "/images/teams/dian.webp" },
-  { name: "Muhammad Rizky Fatahillah", position: "Creative Officer", imageUrl: "/images/teams/fatah.webp" },
-  { name: "Ramadhani Alfarizi", position: "Technology Officer", imageUrl: "/images/teams/rama.webp" },
-  { name: "Fadhel Muhammad Apriansyah", position: "Learning Officer", imageUrl: "/images/teams/fadhel.webp" },
-  { name: "Jemmy Febryan", position: "Human Resource Officer", imageUrl: "/images/teams/jemmy.webp" },
-  { name: "Abadi Suryo", position: "Innovation Officer", imageUrl: "/images/teams/abadi.webp" },
-  { name: "Alfizdiana Sholikhah", position: "Business Officer", imageUrl: "/images/teams/alfiz.webp" },
+  { name: "Eric Julianto", position: "Director", imageUrl: "/images/teams/eric.jpeg", width: 1224, height: 1224 },
+  { name: "Denis Setiawan", position: "Product Officer", imageUrl: "/images/teams/denis.webp", width: 600, height: 600 },
+  { name: "Alifio Wibowo", position: "Marketing Officer", imageUrl: "/images/teams/alifio.webp", width: 600, height: 600 },
+  { name: "Dian Alhusari", position: "Operational Officer", imageUrl: "/images/teams/dian.webp", width: 600, height: 600 },
+  { name: "Muhammad Rizky Fatahillah", position: "Creative Officer", imageUrl: "/images/teams/fatah.webp", width: 600, height: 600 },
+  { name: "Ramadhani Alfarizi", position: "Technology Officer", imageUrl: "/images/teams/rama.webp", width: 600, height: 600 },
+  { name: "Fadhel Muhammad Apriansyah", position: "Learning Officer", imageUrl: "/images/teams/fadhel.webp", width: 600, height: 600 },
+  { name: "Jemmy Febryan", position: "Human Resource Officer", imageUrl: "/images/teams/jemmy.webp", width: 600, height: 600 },
+  { name: "Abadi Suryo", position: "Innovation Officer", imageUrl: "/images/teams/abadi.webp", width: 600, height: 600 },
+  { name: "Alfizdiana Sholikhah", position: "Business Officer", imageUrl: "/images/teams/alfiz.webp", width: 600, height: 600 },
   // { name: "Najma Fahmi", position: "Data Science Officer", imageUrl: "/images/teams/najma.png" },
 ];
 ---
@@ -20,7 +20,7 @@ const teamMembers = [
         {teamMembers.map((member, index) => (
           <div  class="w-full px-4 pt-4">
             <div class="p-4 rounded-3xl border border-box-border bg-box-bg shadow-lg shadow-box-shadow relative overflow-hidden text-center">
-              <img src={member.imageUrl} alt="Team Member" class="w-full h-56 rounded-lg object-cover object-center">
+              <img src={member.imageUrl} alt="Team Member" width={member.width} height={member.height} class="w-full h-56 rounded-lg object-cover object-center">
               <div class="mt-4">
                 <h3 class="font-bold text-lg text-white">{member.name}</h3>
                 <p class="text-white">{member.position}</p>
