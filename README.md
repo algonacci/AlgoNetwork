@@ -5,7 +5,7 @@ test
 
 ## Hosting
 
-Hosting sedang dipindah ke Cloudflare Workers Static Assets. Sampai domain dialihkan, algonetwork.id tetap disajikan Vercel dari `main`.
+Situs disajikan Cloudflare Workers Static Assets lewat Worker `algonetwork-id`. Merge ke `main` belum otomatis tayang: jalankan `npm run deploy` dari `main`.
 
 ```sh
 npm run deploy    # astro build, lalu bunx wrangler deploy
