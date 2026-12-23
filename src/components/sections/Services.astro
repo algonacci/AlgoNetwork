@@ -23,7 +23,7 @@ const profiles = await getProfiles();
           const profile = profiles.find(({ unit }) => unit.slug === service.slug);
           return (
             <Service title={service.title} description={service.description}>
-              <img slot="icon" src={service.iconSrc} alt="" width="32" height="32" class="w-8 h-8 object-contain" />
+              <img slot="icon" src={service.iconSrc} alt="" width="40" height="40" class="w-10 h-10 object-contain" />
               {profile && (
                 <a href={profile.path} lang="id" hreflang="id" class="inline-flex items-center min-h-11 font-semibold text-primary underline underline-offset-4 hover:text-white">
                   Profil {service.title}
