@@ -1,7 +1,7 @@
 // Picks an Unsplash cover photo for every article whose front matter has
 // `cover_query` but no `cover` yet, and writes the photo URL and credit back into
 // the Markdown file. Run it while writing, not during the build, so the API key
-// never has to live in Vercel:
+// never has to live in the build environment:
 //
 //   UNSPLASH_ACCESS_KEY=... UNSPLASH_APP_NAME=... node scripts/blog-cover.mjs
 //   (or put both in ../.env.unsplash, one level above the repo)
