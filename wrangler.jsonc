@@ -1,0 +1,16 @@
+{
+  "name": "algonetwork-id",
+  "compatibility_date": "2026-12-21",
+  "workers_dev": true,
+  "routes": [
+    {
+      "pattern": "algonetwork.id",
+      "custom_domain": true
+    }
+  ],
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
