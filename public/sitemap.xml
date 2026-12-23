@@ -7,7 +7,7 @@
     </url>
     <url>
         <loc>https://algonetwork.id/blog</loc>
-        <lastmod>2026-12-17T00:00:00+00:00</lastmod>
+        <lastmod>2026-12-24T00:00:00+00:00</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.80</priority>
     </url>
@@ -122,6 +122,42 @@
     <url>
         <loc>https://algonetwork.id/blog/serah-terima-aplikasi</loc>
         <lastmod>2026-12-17T00:00:00+00:00</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.70</priority>
+    </url>
+    <url>
+        <loc>https://algonetwork.id/blog/perbedaan-holding-dan-anak-perusahaan</loc>
+        <lastmod>2026-12-24T00:00:00+00:00</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.70</priority>
+    </url>
+    <url>
+        <loc>https://algonetwork.id/blog/branded-house-vs-house-of-brands</loc>
+        <lastmod>2026-12-24T00:00:00+00:00</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.70</priority>
+    </url>
+    <url>
+        <loc>https://algonetwork.id/blog/contoh-rfp-sistem-informasi</loc>
+        <lastmod>2026-12-24T00:00:00+00:00</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.70</priority>
+    </url>
+    <url>
+        <loc>https://algonetwork.id/blog/contoh-penilaian-vendor-it</loc>
+        <lastmod>2026-12-24T00:00:00+00:00</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.70</priority>
+    </url>
+    <url>
+        <loc>https://algonetwork.id/blog/contoh-matriks-raci</loc>
+        <lastmod>2026-12-24T00:00:00+00:00</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.70</priority>
+    </url>
+    <url>
+        <loc>https://algonetwork.id/blog/sla-adalah</loc>
+        <lastmod>2026-12-24T00:00:00+00:00</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.70</priority>
     </url>
