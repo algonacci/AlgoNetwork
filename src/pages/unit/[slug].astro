@@ -17,6 +17,7 @@ const { entry, unit, path } = Astro.props;
 const { Content } = await render(entry);
 const { title, description, intro } = entry.data;
 const canonical = new URL(path, group.url).href;
+const ogImage = new URL(`/images/og/unit-${entry.id}.jpg`, group.url).href;
 const organization = {
   "@context": "https://schema.org",
   ...unitOrganization(unit),
@@ -34,7 +35,7 @@ const breadcrumb = {
 };
 ---
 
-<Layout title={`${title} | ${group.name}`} description={description} canonical={canonical} lang="id">
+<Layout title={`${title} | ${group.name}`} description={description} canonical={canonical} ogImage={ogImage} ogImageAlt={`${unit.title}, unit bisnis Algo Network`} lang="id">
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(organization).replace(/</g, "\\u003c")} />
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumb)} />
   <main class="pt-28 pb-8 sm:pt-36 text-heading-2">
