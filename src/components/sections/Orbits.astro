@@ -1,6 +1,6 @@
 ---
 import Globe from "../Globe.astro";
-import { businessUnits } from "../../data/businessUnits";
+import { businessUnits, siteUrl } from "../../data/businessUnits";
 import { getProfiles } from "../../data/profiles";
 import { t, type Lang } from "../../i18n";
 
@@ -38,7 +38,7 @@ const units = businessUnits.map((unit) => ({
             <p class="mt-3 max-w-[32rem] leading-relaxed text-mist">{unit.text.description}</p>
             <p class="mt-2 flex flex-wrap gap-x-7">
               {unit.profile && <a href={unit.profile} class="link py-3 font-bold">{text.profile(unit.title)}</a>}
-              <a href={unit.businessUrl} class="link py-3">{new URL(unit.businessUrl).hostname}</a>
+              <a href={siteUrl(unit, lang)} class="link py-3">{new URL(unit.businessUrl).hostname}</a>
             </p>
           </div>
         </li>

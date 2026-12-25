@@ -1,5 +1,5 @@
 ---
-import { businessUnits, group } from "../../data/businessUnits";
+import { businessUnits, group, siteUrl } from "../../data/businessUnits";
 import { getProfiles } from "../../data/profiles";
 import { blogLang, localize, t, type Lang } from "../../i18n";
 import { getPosts } from "../../lib/posts";
@@ -9,7 +9,7 @@ const text = t(lang).footer;
 const profiles = await getProfiles(lang);
 const units = businessUnits.map((unit) => ({
   text: unit.title,
-  href: profiles.find((profile) => profile.unit.slug === unit.slug)?.path ?? unit.businessUrl,
+  href: profiles.find((profile) => profile.unit.slug === unit.slug)?.path ?? siteUrl(unit, lang),
 }));
 const articles = lang === blogLang
   ? [...(await getPosts()).slice(0, 4).map((post) => ({ text: post.data.title, href: `/blog/${post.id}` })), { text: text.allArticles, href: "/blog" }]

@@ -6,7 +6,7 @@ intro: "Megalogic is the software house within Algo Network Indonesia that build
 
 ## One service, reachable from several devices
 
-The [Megalogic portfolio](https://megalogic.id/#portfolio) has two entries for the Travens product: Travens and Travens Mobile. Product owners can look at both to discuss which tasks are easier in a browser and which in a phone app. The portfolio also includes SCOPPI and the <span lang="id">LPPOM MUI</span> Android app.
+The [Megalogic portfolio](https://megalogic.id/en#portfolio) has two entries for the Travens product: Travens and Travens Mobile. Product owners can look at both to discuss which tasks are easier in a browser and which in a phone app. The portfolio also includes SCOPPI and the <span lang="id">LPPOM MUI</span> Android app.
 
 Consider an event equipment rental business. Office staff receive requests through the website, while field staff carry phones when they check returned items. Both need to know whether a set of equipment can be rented out again.
 
@@ -20,6 +20,6 @@ Megalogic supports integration with customer relationship management (CRM) syste
 
 ## Discussing project scope with Megalogic
 
-Megalogic offers [consultation options by message and video call](https://megalogic.id/pricing). Consultation by message includes an initial project evaluation. For video calls, Megalogic lists project analysis and a product requirements document.
+Megalogic offers [consultation options by message and video call](https://megalogic.id/en/pricing). Consultation by message includes an initial project evaluation. For video calls, Megalogic lists project analysis and a product requirements document.
 
 Prepare one workflow that really happens in your business. Include a sample form without personal data, the roles of the staff who use it, and the decisions made after the form is received. This material helps both sides agree on which part to work on first before discussing a project quote.

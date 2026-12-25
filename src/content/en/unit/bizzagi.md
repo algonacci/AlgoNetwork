@@ -14,7 +14,7 @@ For that shop, the delivery question could open a video that shows how to collec
 
 ## From an ad to a request the shop can fulfil
 
-Bizzagi handles ad management, graphic design and interface design. [Its portfolio](https://bizzagi.com/#portfolio) includes examples of digital campaigns, social media content, web design and search engine optimization (SEO) audits. To see its design approach, open the Braincore social media content example and notice which information was chosen to appear on the image.
+Bizzagi handles ad management, graphic design and interface design. [Its portfolio](https://bizzagi.com/en#portfolio) includes examples of digital campaigns, social media content, web design and search engine optimization (SEO) audits. To see its design approach, open the Braincore social media content example and notice which information was chosen to appear on the image.
 
 When preparing a [brief for Facebook and Instagram ads](https://bizzagi.com/blog/jasa-iklan-facebook-instagram), the shop owner can show examples of requests that are ready to process. For bouquet delivery, useful details might include the campus name, the graduation date and the pickup time. Shop staff can explain which information must be available before they can confirm an order.
 
@@ -22,6 +22,6 @@ If the ad leads to a website, try opening the link on a phone. Can a prospective
 
 ## After the promotional season ends
 
-Bizzagi provides [SEO and email marketing services](https://bizzagi.com/#services). To plan the work after graduation season, the shop manager can bring the pages buyers still search for often and pick the information that stays valid all year.
+Bizzagi provides [SEO and email marketing services](https://bizzagi.com/en#services). To plan the work after graduation season, the shop manager can bring the pages buyers still search for often and pick the information that stays valid all year.
 
 For example, bouquet care tips can stay available on the website. Customers who chose to receive news by email can be told when orders open for the next season. Ask who will review the schedule again before that announcement goes out.
