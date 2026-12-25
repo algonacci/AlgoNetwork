@@ -3,7 +3,7 @@ import { render } from "astro:content";
 import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
 import Layout from "../../../layouts/Layout.astro";
 import Globe from "../../../components/Globe.astro";
-import { businessUnits, group, unitOrganization } from "../../../data/businessUnits";
+import { businessUnits, group, siteUrl, unitOrganization } from "../../../data/businessUnits";
 import { getProfiles } from "../../../data/profiles";
 import { langs, localize, t } from "../../../i18n";
 
@@ -61,7 +61,7 @@ const index = businessUnits.findIndex(({ slug }) => slug === unit.slug);
           <h1 class="mt-4 text-[clamp(3rem,1.6rem+6vw,6rem)]/none tracking-[-0.03em]">{unit.title}</h1>
           <p class="mt-3 text-xl text-mist sm:text-2xl">{text.profileField}</p>
           <p class="mt-8 max-w-[36rem] text-lg/relaxed">{intro}</p>
-          <a class="btn mt-8" href={organization.url}>{words.visit(new URL(organization.url).hostname)}</a>
+          <a class="btn mt-8" href={siteUrl(unit, lang)}>{words.visit(new URL(organization.url).hostname)}</a>
         </div>
       </div>
     </section>
