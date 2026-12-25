@@ -26,7 +26,7 @@ const {
   description = text.site.description,
   canonical = "https://algonetwork.id/",
   ogType = "website",
-  ogImage = "https://algonetwork.id/images/banner.png",
+  ogImage = `https://algonetwork.id/images/${lang === "id" ? "og/home-id.jpg" : "banner.png"}`,
   ogImageAlt = text.site.ogImageAlt,
   noindex = false,
 } = Astro.props;

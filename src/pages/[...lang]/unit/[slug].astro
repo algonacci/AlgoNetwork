@@ -26,7 +26,7 @@ const { Content } = await render(entry);
 const { title, description, intro } = entry.data;
 const canonical = new URL(path, group.url).href;
 const home = new URL(localize(lang, "/"), group.url).href;
-const ogImage = new URL(`/images/og/unit-${unit.slug}.jpg`, group.url).href;
+const ogImage = new URL(`/images/og/unit-${unit.slug}${lang === "id" ? "" : `-${lang}`}.jpg`, group.url).href;
 const organization = {
   "@context": "https://schema.org",
   ...unitOrganization(unit),
