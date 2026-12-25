@@ -1,0 +1,45 @@
+---
+const clients = [
+  { image: "mayar.webp", name: "Mayar", url: "https://mayar.id", width: 227, height: 96 },
+  { image: "sukabumi.png", name: "Pemkot Sukabumi", url: "https://sukabumikota.go.id/", width: 108, height: 96 },
+  { image: "dinkes-dki.png", name: "Dinkes DKI", url: "https://dinkes.jakarta.go.id/", width: 115, height: 96 },
+  { image: "souvia.webp", name: "Souvia", url: "https://www.souvia.co.id", width: 313, height: 96 },
+  { image: "Optimaxx.png", name: "Optimaxx", url: "https://optimaxx.id/", width: 212, height: 48 },
+  { image: "denaza-wordmark.webp", name: "Denaza", width: 300, height: 110 },
+  { image: "YramaWidya.png", name: "Yrama Widya", url: "https://yrama-widya.co.id", width: 96, height: 96 },
+  { image: "indotek.png", name: "IndotekAI", url: "https://indotek.ai", width: 96, height: 96 },
+  { image: "POLTEKAD.png", name: "Politeknik Angkatan Darat", url: "https://poltekad.ac.id", width: 99, height: 96 },
+  { image: "cep.webp", name: "Catur Elang Perkasa", url: "https://caturelang.com", width: 85, height: 96 },
+  { image: "onni.jpg", name: "Onni", url: "https://onni.co.id/", width: 96, height: 96 },
+  { image: "orchid-florist.png", name: "Orchid Florist", url: "https://www.orchid-florist.com/", width: 70, height: 96 },
+  { image: "whitecanvas.jpg", name: "Whitecanvas", url: "https://whitecanvas.id/", width: 96, height: 96 },
+  { image: "logo-minori.webp", name: "Minori", url: "https://minori.co.id/", width: 211, height: 96 },
+  { image: "mcmillan.webp", name: "McMillan Woods", url: "https://mcmillanwoods.co.id/", width: 183, height: 96 },
+  { image: "solar-chapter.png", name: "Solar Chapter", url: "https://www.solarchapter.com/", width: 188, height: 80, white: true },
+  { image: "filamen.jpg", name: "Filamen", url: "https://filamen.com/", width: 96, height: 96 },
+];
+---
+
+<section class="wrap pt-20 lg:pt-32">
+  <h2 class="text-title max-w-2xl">Trusted by these companies and organizations</h2>
+  <ul class="mt-10 grid grid-cols-3 gap-x-6 gap-y-8 sm:grid-cols-4 lg:mt-14 lg:grid-cols-6 lg:gap-x-12 lg:gap-y-12">
+    {clients.map(({ image, name, url, width, height, white }) => {
+      const Tag = url ? "a" : "div";
+      return (
+        <li>
+          <Tag {...(url ? { href: url, target: "_blank", rel: "noopener noreferrer" } : {})} class="client">
+            <img src={`/clients/${image}`} alt={name} width={width} height={height} loading="lazy" decoding="async" class:list={{ white }} />
+          </Tag>
+        </li>
+      );
+    })}
+  </ul>
+</section>
+
+<style>
+  .client { display: grid; place-items: center; height: 5.5rem; }
+  /* Multiply drops the white box some logos were delivered with. */
+  img { max-width: min(100%, 9.5rem); max-height: 4rem; width: auto; height: auto; object-fit: contain; filter: grayscale(1); mix-blend-mode: multiply; transition: filter 200ms; }
+  img.white { filter: invert(1); }
+  .client:is(:hover, :focus-visible) img:not(.white) { filter: none; }
+</style>

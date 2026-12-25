@@ -1,61 +1,106 @@
 @import 'tailwindcss' source('../');
 
-@custom-variant dark (&:is(.dark *));
-/* Tailwind 3 applied hover on touch screens too; v4 limits it to (hover: hover). */
-@custom-variant hover (&:hover);
-
-/* Breakpoints stay in px so the custom 880px one sorts correctly and layouts switch at the same widths as before. */
 @theme {
-  --breakpoint-sm: 640px;
-  --breakpoint-md: 768px;
-  --breakpoint-midmd: 880px;
-  --breakpoint-lg: 1024px;
-  --breakpoint-xl: 1280px;
-  --breakpoint-2xl: 1536px;
+  --font-sans: var(--font-raleway), sans-serif;
 
-  --font-sans: 'Raleway', sans-serif;
+  --color-night: #030712;
+  --color-paper: #eef0f3;
+  --color-signal: #ff6431;
+  --color-signal-soft: #ff8a62;
+  /* Secondary text and hairlines, one pair per ground. */
+  --color-mist: #d1d5db;
+  --color-rule: #374151;
+  --color-slate: #475063;
+  --color-edge: #c3c8d1;
 
-  --color-primary: #ff6431;
+  --text-display: clamp(clamp(2.25rem, 1.25rem + 5vw, 2.5rem), 6.6vw - 0.6rem, 4.75rem);
+  --text-display--line-height: 1.04;
+  --text-display--letter-spacing: -0.025em;
+  --text-title: clamp(1.875rem, 1.3rem + 2.1vw, 3rem);
+  --text-title--line-height: 1.12;
+  --text-title--letter-spacing: -0.02em;
 
-  /* Tailwind 3 hex values; v4's oklch palette renders more saturated on wide-gamut screens. */
-  --color-gray-100: #f3f4f6;
-  --color-gray-200: #e5e7eb;
-  --color-gray-300: #d1d5db;
-  --color-gray-900: #111827;
-  --color-gray-950: #030712;
-  --color-green-400: #4ade80;
-  --color-green-500: #22c55e;
-  --color-orange-200: #fed7aa;
-  --color-orange-300: #fdba74;
-  --color-orange-400: #fb923c;
-  --color-orange-500: #f97316;
-  --color-slate-500: #64748b;
-  --color-slate-700: #334155;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Resolved where the utility is used, like Tailwind 3, because the variables change under .dark. */
-@theme inline {
-  --color-body: rgb(var(--color-bg));
-  --color-box-bg: rgb(var(--color-box));
-  --color-box-shadow: rgb(var(--box-sd));
-  --color-box-border: rgb(var(--box-border));
-  --color-heading-1: rgb(var(--heading-1));
-  --color-heading-2: rgb(var(--heading-2));
-  --color-heading-3: rgb(var(--heading-3));
-}
-
-/* Tailwind 3 preflight defaults that v4 dropped. */
 @layer base {
-  *,
-  ::after,
-  ::before,
-  ::backdrop,
-  ::file-selector-button {
-    border-color: var(--color-gray-200, currentcolor);
+  html, body { overflow-x: clip; }
+  html { background: var(--color-night); scrollbar-color: var(--color-rule) var(--color-night); }
+  body {
+    background: var(--color-night);
+    color: #fff;
+    font-weight: 500;
+    font-variant-numeric: lining-nums;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
   }
+  h1, h2, h3 { font-weight: 700; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-signal); color: var(--color-night); }
+  :is(a, button):focus-visible { outline: 3px solid var(--color-signal); outline-offset: 4px; }
+  [id] { scroll-margin-top: 2rem; }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+}
 
-  button:not(:disabled),
-  [role='button']:not(:disabled) {
-    cursor: pointer;
-  }
+@utility wrap {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+@utility on-paper {
+  background: var(--color-paper);
+  color: var(--color-night);
+}
+
+@utility link {
+  text-decoration: underline;
+  text-decoration-color: var(--color-signal);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+  &:hover { text-decoration-thickness: 4px; }
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.375rem;
+  background: var(--color-signal);
+  color: var(--color-night);
+  font-weight: 700;
+  transition: background-color 150ms;
+  &:hover { background: var(--color-signal-soft); }
+  &:active { background: #fff; }
+}
+
+/* Long text: unit profiles and articles. */
+.prose {
+  font-size: 1.125rem;
+  line-height: 1.75;
+  max-width: 68ch;
+
+  & > * + * { margin-top: 1.25rem; }
+  & h2 { margin-top: 3.25rem; font-size: 1.75rem; line-height: 1.25; letter-spacing: -0.015em; }
+  & h3 { margin-top: 2.25rem; font-size: 1.3125rem; line-height: 1.35; }
+  & > :first-child { margin-top: 0; }
+  & strong { font-weight: 700; }
+  & a { text-decoration: underline; text-decoration-color: var(--color-signal); text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+  & a:hover { text-decoration-thickness: 4px; }
+  & ul { list-style: disc; padding-left: 1.5rem; }
+  & ol { list-style: decimal; padding-left: 1.5rem; }
+  & li + li { margin-top: 0.5rem; }
+  & li::marker { color: var(--color-slate); }
+  & code { font-size: 0.9em; background: #dfe3e9; border-radius: 0.25rem; padding: 0.1rem 0.35rem; }
+  & pre { overflow-x: auto; background: var(--color-night); color: var(--color-mist); border-radius: 0.375rem; padding: 1.25rem; font-size: 0.875rem; line-height: 1.7; }
+  & pre code { background: none; padding: 0; }
+  & table { display: block; overflow-x: auto; border-collapse: collapse; font-size: 1rem; line-height: 1.55; }
+  & :is(th, td) { min-width: 7rem; padding: 0.75rem 1.25rem 0.75rem 0; border-bottom: 1px solid var(--color-edge); text-align: left; vertical-align: top; font-variant-numeric: lining-nums tabular-nums; }
+  & th { font-weight: 700; border-bottom-color: var(--color-night); }
+  & blockquote { padding-block: 1.25rem; border-block: 1px solid var(--color-edge); font-size: 1.25rem; line-height: 1.55; }
 }

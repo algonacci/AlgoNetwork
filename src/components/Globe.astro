@@ -1,0 +1,56 @@
+---
+import { businessUnits } from "../data/businessUnits";
+import { ORBITS, RADIUS, REST, orbit, stops } from "../lib/globe";
+
+interface Props {
+  lit?: number;
+  marks?: boolean;
+  class?: string;
+}
+
+const { lit = -1, marks = false, class: className } = Astro.props;
+const pose = stops[lit] ?? REST;
+const orbits = Array.from({ length: ORBITS }, (_, n) => orbit(n, pose));
+const shown = marks ? businessUnits : businessUnits.filter((_, n) => n === lit);
+---
+
+<div class:list={["globe", lit >= 0 && "is-lit", className]} data-globe aria-hidden="true">
+  <svg viewBox="-410 -410 820 820" fill="none">
+    <circle class="limb" r={RADIUS} />
+    {orbits.map(({ front, back }, n) => (
+      <g class:list={["orbit", n === lit && "is-on"]}>
+        <path class="back" d={back} />
+        <path class="front" d={front} />
+      </g>
+    ))}
+    <circle class="core" r="150" />
+    {orbits.map(({ x, y }, n) => <circle class:list={["node", n === lit && "is-on"]} cx={x} cy={y} r="10" />)}
+  </svg>
+  {shown.map((unit) => (
+    <img class:list={["mark", unit.slug === businessUnits[lit]?.slug && "is-on"]} src={unit.iconSrc} alt="" width="128" height="128" decoding="async" />
+  ))}
+</div>
+
+<style>
+  .globe { position: relative; aspect-ratio: 1; }
+  svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .limb, .orbit path { stroke: var(--color-signal); stroke-width: 1.25; vector-effect: non-scaling-stroke; }
+  .limb { stroke-opacity: 0.55; }
+  .front { stroke-opacity: 0.6; }
+  .back { stroke-opacity: 0.22; }
+  .orbit path { transition: stroke-opacity 500ms var(--ease-out), stroke-width 500ms var(--ease-out); }
+  .orbit.is-on .front { stroke-opacity: 1; stroke-width: 4; }
+  .orbit.is-on .back { stroke-opacity: 0.5; stroke-width: 2; }
+  .core { fill: var(--color-night); opacity: 0; transition: opacity 500ms var(--ease-out); }
+  .is-lit .core { opacity: 1; }
+  .node { fill: #fff; transform: scale(0.45); transform-box: fill-box; transform-origin: center; transition: transform 500ms var(--ease-out); }
+  .node.is-on { transform: scale(1.1); }
+  .mark {
+    position: absolute; inset: 0; margin: auto; width: 17%; height: 17%; object-fit: contain;
+    opacity: 0; transform: scale(0.92); transition: opacity 300ms var(--ease-out), transform 500ms var(--ease-out);
+  }
+  .mark.is-on { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .orbit path, .core, .node, .mark { transition: none; }
+  }
+</style>

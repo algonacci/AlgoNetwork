@@ -1,0 +1,42 @@
+---
+import { businessUnits } from "../../data/businessUnits";
+
+const figures = [
+  ["Business units", businessUnits.length],
+  ["Projects", "100+"],
+  ["Uptime guarantee", "99.9%"],
+  ["Years", Math.max(new Date().getFullYear() - 2023, 0)],
+];
+---
+
+<section id="about-us" class="wrap grid gap-y-12 pt-24 lg:grid-cols-2 lg:gap-x-16 lg:pt-40">
+  <div>
+    <h2 class="text-title">About Algo Network</h2>
+    <p class="mt-6 max-w-[34rem] text-lg/relaxed text-slate">
+      Algo Network is the trading name of PT. Algonacci Sobat Nusantara, the company behind all seven units. Each unit
+      has its own field and its own website.
+    </p>
+    <dl class="mt-12 max-w-[34rem] space-y-9">
+      <div>
+        <dt class="font-bold">Vision</dt>
+        <dd class="mt-2 text-xl/relaxed sm:text-2xl/snug">
+          Pioneering innovation in technology solutions to forge a brighter and more interconnected future
+        </dd>
+      </div>
+      <div>
+        <dt class="font-bold">Mission</dt>
+        <dd class="mt-2 text-xl/relaxed sm:text-2xl/snug">
+          Technology-enabled business empowerment, value creation via innovation, and dedication
+        </dd>
+      </div>
+    </dl>
+  </div>
+  <dl class="self-end border-t border-night">
+    {figures.map(([label, value]) => (
+      <div class="flex items-baseline justify-between gap-6 border-b border-edge py-5 lg:py-6">
+        <dt class="text-lg">{label}</dt>
+        <dd class="text-4xl font-bold tracking-[-0.02em] sm:text-5xl">{value}</dd>
+      </div>
+    ))}
+  </dl>
+</section>

@@ -1,0 +1,139 @@
+---
+import Globe from "../Globe.astro";
+import { businessUnits } from "../../data/businessUnits";
+import { getProfiles } from "../../data/profiles";
+
+const profiles = await getProfiles();
+const units = businessUnits.map((unit) => ({
+  ...unit,
+  profile: profiles.find((profile) => profile.unit.slug === unit.slug)?.path,
+}));
+---
+
+<section class="stage wrap" data-stage>
+  <div class="intro">
+    <h1 class="text-display">One holding company, seven business units</h1>
+    <p class="mt-6 max-w-[34rem] text-lg/relaxed text-mist">
+      Algo Network Indonesia is a technology holding company based in Jakarta. Our seven business units work in AI,
+      software development, ERP, cloud infrastructure, managed IT, cybersecurity and digital marketing.
+    </p>
+    <a href="#cta" class="btn mt-9">Contact us</a>
+  </div>
+
+  <div class="sphere"><Globe marks /></div>
+
+  <div class="units" id="services">
+    <h2 class="text-title">Our business units</h2>
+    <p class="mt-3 text-mist">Read each unit's profile in Indonesian or visit its official website.</p>
+    <ul class="mt-10">
+      {units.map((unit) => (
+        <li class="unit" data-unit>
+          <img src={unit.iconSrc} alt="" width="44" height="44" class="size-10 object-contain sm:size-11" />
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+              <h3 class="text-3xl tracking-[-0.02em] sm:text-4xl">{unit.title}</h3>
+              <p class="text-mist">{unit.field}</p>
+            </div>
+            <p class="mt-3 max-w-[32rem] leading-relaxed text-mist">{unit.description}</p>
+            <p class="mt-2 flex flex-wrap gap-x-7">
+              {unit.profile && <a href={unit.profile} class="link py-3 font-bold">Profil {unit.title}</a>}
+              <a href={unit.businessUrl} class="link py-3">{new URL(unit.businessUrl).hostname}</a>
+            </p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<script>
+  import { REST, orbit, stops } from "../../lib/globe";
+
+  const stage = document.querySelector<HTMLElement>("[data-stage]");
+  const globe = stage?.querySelector<HTMLElement>("[data-globe]");
+  if (stage && globe) {
+    const rows = [...stage.querySelectorAll<HTMLElement>("[data-unit]")];
+    const orbits = [...globe.querySelectorAll(".orbit")];
+    const nodes = [...globe.querySelectorAll(".node")];
+    const marks = [...globe.querySelectorAll(".mark")];
+    const still = matchMedia("(prefers-reduced-motion: reduce)");
+    const beside = matchMedia("(min-width: 1024px)");
+    let pose = REST;
+    let frame = 0;
+
+    const draw = () =>
+      orbits.forEach((group, n) => {
+        const { front, back, x, y } = orbit(n, pose);
+        group.querySelector(".front")!.setAttribute("d", front);
+        group.querySelector(".back")!.setAttribute("d", back);
+        nodes[n].setAttribute("cx", String(x));
+        nodes[n].setAttribute("cy", String(y));
+      });
+
+    const turnTo = (target: typeof REST) => {
+      cancelAnimationFrame(frame);
+      const from = pose;
+      const start = performance.now();
+      const step = (now: number) => {
+        const t = still.matches ? 1 : Math.min((now - start) / 1100, 1);
+        const eased = 1 - (1 - t) ** 4;
+        pose = [from[0] + (target[0] - from[0]) * eased, from[1] + (target[1] - from[1]) * eased];
+        draw();
+        if (t < 1) frame = requestAnimationFrame(step);
+      };
+      frame = requestAnimationFrame(step);
+    };
+
+    let current = -1;
+    const show = (next: number) => {
+      if (!beside.matches) next = -1;
+      if (next === current) return;
+      current = next;
+      globe.classList.toggle("is-lit", next >= 0);
+      [rows, orbits, nodes, marks].forEach((set) => set.forEach((el, n) => el.classList.toggle("is-on", n === next)));
+      turnTo(stops[next] ?? REST);
+    };
+
+    const middle = new IntersectionObserver(
+      (entries) => {
+        const crossed = entries.find((entry) => entry.isIntersecting);
+        if (crossed) show(rows.indexOf(crossed.target as HTMLElement));
+        else if (rows[0].getBoundingClientRect().top > innerHeight / 2) show(-1);
+      },
+      { rootMargin: "-50% 0px -50% 0px" },
+    );
+    beside.addEventListener("change", () => show(-1));
+    rows.forEach((row, n) => {
+      middle.observe(row);
+      row.addEventListener("focusin", () => show(n));
+    });
+  }
+</script>
+
+<style>
+  .intro { padding-top: 9rem; }
+  .sphere { display: grid; justify-items: center; height: min(66vw, 20rem); margin: 3rem calc(50% - 50vw) 0; overflow: clip; }
+  .sphere > :global(.globe) { width: min(118vw, 36rem); height: auto; margin-top: 2px; }
+  .units { padding-block: 4rem 5rem; border-top: 1px solid var(--color-rule); margin-inline: calc(50% - 50vw); padding-inline: calc(50vw - 50%); }
+  .unit { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.25rem; padding-block: 2rem; border-top: 1px solid var(--color-rule); }
+
+  @media (min-width: 1024px) {
+    .stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 4rem; }
+    .intro { grid-column: 1; min-height: min(100svh, 58rem); padding-block: 8rem 5rem; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+    .sphere {
+      --size: min(calc(100svh - 8rem), 62vw, 56rem);
+      --drop: max(6.5rem, calc(50svh - var(--size) / 2));
+      grid-area: 1 / 2 / span 2; position: sticky; top: var(--drop);
+      width: var(--size); height: var(--size); overflow: visible;
+      margin: var(--drop) 0 4rem;
+    }
+    .sphere > :global(.globe) { width: 100%; margin: 0; }
+    .units { grid-column: 1; margin: 0; padding: 4rem 0 9rem; border: 0; }
+    .unit { padding-block: 3rem; gap: 1.75rem; }
+    .unit :is(img, h3) { transition: opacity 400ms var(--ease-out); }
+    .unit:not(.is-on) :is(img, h3) { opacity: 0.62; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .unit :is(img, h3) { transition: none; }
+  }
+</style>

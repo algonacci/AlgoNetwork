@@ -1,0 +1,21 @@
+---
+import Globe from "../Globe.astro";
+---
+
+<section id="cta" class="relative overflow-clip">
+  <div class="wrap relative z-10 pt-24 pb-72 sm:pb-96 lg:pt-36 lg:pb-[26rem]">
+    <h2 class="text-display max-w-4xl">Contact Algo Network Indonesia</h2>
+    <p class="mt-6 max-w-[34rem] text-lg/relaxed text-mist">
+      Tell us what you need and which business unit you would like to reach.
+    </p>
+    <a class="btn mt-9" href="https://api.whatsapp.com/send?phone=6281299851190&text=Halo, dengan Algo Network? Saya ingin konsultasi perihal proyek saya">
+      Contact us on WhatsApp
+    </a>
+  </div>
+  <Globe class="horizon" />
+</section>
+
+<style>
+  section > :global(.horizon) { position: absolute; left: 50%; bottom: 0; width: max(125vw, 46rem); translate: -50% 78%; }
+  @media (min-width: 1024px) { section > :global(.horizon) { width: min(112vw, 110rem); translate: -50% 74%; } }
+</style>
