@@ -9,7 +9,7 @@ Beranda dan profil unit tersedia dalam bahasa Indonesia (`/`, `/unit/<unit>`) da
 
 - Teks antarmuka ada di `src/i18n/id.ts` dan `src/i18n/en.ts`. Kunci yang hilang atau kosong di salah satu bahasa membuat build gagal.
 - Profil unit Indonesia di `src/content/unit/`, versi Inggris di `src/content/en/unit/` dengan nama berkas yang sama. Profil tanpa pasangan membuat build gagal.
-- `public/sitemap.xml` memuat halaman Indonesia. Saat build, setiap halaman `/en` ditambahkan ke sitemap dengan `lastmod` milik pasangan Indonesianya.
+- `/sitemap.xml` dibuat saat build oleh `src/pages/sitemap.xml.ts`. Tanggalnya dari `updated` di profil unit dan artikel, jadi ubah `updated` saat isinya berubah; tanggal beranda ada di `homeUpdated`. Halaman yang belum masuk sitemap membuat build gagal.
 
 ## Hosting
 

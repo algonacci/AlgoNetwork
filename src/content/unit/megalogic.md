@@ -2,6 +2,7 @@
 title: "Megalogic, Aplikasi Web dan Mobile"
 description: "Megalogic mengembangkan aplikasi web, aplikasi mobile, dan landing page untuk bisnis. Lihat contoh portofolio serta cara membahas kebutuhan integrasi."
 intro: "Megalogic adalah software house dalam Algo Network Indonesia yang membuat aplikasi web, aplikasi mobile, dan landing page untuk perusahaan rintisan dan bisnis. Tim Megalogic menyesuaikan perangkat lunak dengan pekerjaan pengguna, termasuk saat aplikasi perlu terhubung ke sistem yang sudah dipakai perusahaan."
+updated: 2026-12-15
 ---
 
 ## Satu layanan bisa diakses dari beberapa perangkat

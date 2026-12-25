@@ -2,6 +2,7 @@
 title: "Braincore for AI and IoT Projects"
 description: "Braincore helps businesses and research teams get AI consulting, develop machine learning models, and build and maintain IoT devices."
 intro: "Braincore is the Algo Network Indonesia unit that handles artificial intelligence (AI) consulting and development for businesses and research teams. Its work covers building machine learning models, putting those models into applications, and developing Internet of Things (IoT) devices."
+updated: 2026-12-25
 ---
 
 ## Reading the numbers on meter photos

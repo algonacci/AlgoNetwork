@@ -2,6 +2,7 @@
 title: "Braincore untuk Proyek AI dan IoT"
 description: "Braincore membantu bisnis dan tim riset berkonsultasi tentang AI, mengembangkan model machine learning, serta merakit dan merawat perangkat IoT."
 intro: "Braincore adalah unit Algo Network Indonesia yang menangani konsultasi dan pengembangan kecerdasan buatan (AI) untuk bisnis dan tim riset. Pekerjaannya mencakup pembuatan model machine learning, penerapan model dalam aplikasi, dan pengembangan perangkat Internet of Things (IoT)."
+updated: 2026-12-15
 ---
 
 ## Pembacaan angka pada foto meter

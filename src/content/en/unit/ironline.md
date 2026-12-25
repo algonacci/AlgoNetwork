@@ -2,6 +2,7 @@
 title: "Ironline and Cybersecurity Services"
 description: "Ironline handles penetration testing, threat monitoring, cloud security, and ISO/IEC 27001 and UU PDP readiness for businesses and institutions."
 intro: "Ironline is the Algo Network Indonesia unit focused on full-spectrum cybersecurity. Ironline is separate from Revolta, which manages day-to-day IT, so risk assessment and security testing can run independently."
+updated: 2026-12-25
 ---
 
 ## Four pillars of cybersecurity services
