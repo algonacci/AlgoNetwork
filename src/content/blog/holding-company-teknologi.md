@@ -2,6 +2,7 @@
 title: Apa Itu Holding Company Teknologi?
 description: Holding company teknologi menaungi beberapa unit bisnis yang masing-masing fokus pada satu bidang. Begini strukturnya dan manfaatnya untuk klien.
 date: 2026-12-08
+updated: 2026-12-25
 keyword: holding company teknologi indonesia
 cover_query: modern office building architecture
 cover: https://images.unsplash.com/photo-1674981208693-de5a9c4c4f44?ixid=M3wyNzE0OTV8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBvZmZpY2UlMjBidWlsZGluZyUyMGFyY2hpdGVjdHVyZXxlbnwxfDB8fHwxNzk2NzEyNTIzfDA&ixlib=rb-4.1.0
@@ -14,7 +15,7 @@ Di industri teknologi, ada dua pola umum perusahaan yang menawarkan banyak layan
 
 ## Apa itu holding company teknologi?
 
-Holding company adalah perusahaan induk yang menaungi beberapa unit bisnis. Setiap unit punya merek, tim, dan fokus layanan sendiri, tetapi berada dalam satu grup yang saling terhubung. Di Algo Network Indonesia, unit-unit tersebut meliputi riset AI (Braincore), software house (Megalogic), platform ERP (Omniflow), cloud dan infrastruktur (Orvix), managed IT services (Revolta), dan digital marketing (Bizzagi).
+Holding company adalah perusahaan induk yang menaungi beberapa unit bisnis. Setiap unit punya merek, tim, dan fokus layanan sendiri, tetapi berada dalam satu grup yang saling terhubung. Di Algo Network Indonesia, unit-unit tersebut meliputi AI, machine learning, dan IoT (Braincore), software house (Megalogic), platform ERP (Omniflow), cloud dan infrastruktur (Orvix), managed IT services (Revolta), keamanan siber (Ironline), dan digital marketing (Bizzagi).
 
 ## Bedanya dengan satu perusahaan yang mengerjakan semua
 
@@ -30,4 +31,4 @@ Struktur ini paling terasa manfaatnya ketika kebutuhan bisnis melintasi beberapa
 
 ## Ekosistem Algo Network
 
-Algo Network Indonesia menaungi enam unit bisnis yang menutupi rantai kebutuhan digital dari hulu ke hilir: riset, pengembangan perangkat lunak, sistem ERP, infrastruktur cloud, operasional IT, sampai pemasaran digital. Untuk gambaran tiap unit, baca artikel [Mengenal Enam Unit Bisnis Algo Network Indonesia](/blog/unit-bisnis-algo-network) atau jelajahi situs masing-masing unit dari halaman utama.
+Algo Network Indonesia menaungi tujuh unit bisnis yang menutupi rantai kebutuhan digital dari hulu ke hilir: AI, pengembangan perangkat lunak, sistem ERP, infrastruktur cloud, operasional IT, keamanan siber, sampai pemasaran digital. Untuk gambaran tiap unit, baca artikel [Tujuh Unit Bisnis Algo Network Indonesia](/blog/unit-bisnis-algo-network) atau jelajahi situs masing-masing unit dari halaman utama.

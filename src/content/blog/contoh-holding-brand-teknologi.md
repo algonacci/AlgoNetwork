@@ -1,7 +1,8 @@
 ---
-title: "Contoh Holding dengan Enam Brand Teknologi"
-description: "Telusuri enam merek Algo Network Indonesia lewat profil grup, portofolio Bizzagi dan Megalogic, serta proyek Travens AI di Braincore."
+title: "Contoh Holding dengan Tujuh Brand Teknologi"
+description: "Telusuri tujuh merek Algo Network Indonesia lewat profil grup, portofolio Bizzagi dan Megalogic, serta proyek Travens AI di Braincore."
 date: 2026-12-15
+updated: 2026-12-25
 keyword: "contoh holding company Indonesia"
 cover_query: "design portfolio printed pages desk"
 cover: https://images.unsplash.com/photo-1490013616775-3ca8865fb129?ixid=M3wyNzE0OTV8MHwxfHNlYXJjaHwxfHxkZXNpZ24lMjBwb3J0Zm9saW8lMjBwcmludGVkJTIwcGFnZXMlMjBkZXNrfGVufDF8MHx8fDE3OTczNTE0NTF8MA&ixlib=rb-4.1.0
@@ -11,7 +12,7 @@ cover_author_url: https://unsplash.com/@waterjournal?utm_source=omniflow_content
 cover_source_url: https://unsplash.com?utm_source=omniflow_content_hub&utm_medium=referral
 ---
 
-Algo Network Indonesia adalah contoh holding company Indonesia yang menaungi beberapa brand teknologi. Perusahaan induk yang berbasis di Jakarta ini memiliki enam unit usaha, yaitu Braincore, Megalogic, Bizzagi, Omniflow, Orvix, dan Revolta. Salah satu cara mengenali hubungan mereka adalah mengikuti nama Braincore dari situs grup ke portofolio Bizzagi, lalu melihat ke mana Braincore sendiri mengarahkan pengunjungnya.
+Algo Network Indonesia adalah contoh holding company Indonesia yang menaungi beberapa brand teknologi. Perusahaan induk yang berbasis di Jakarta ini memiliki tujuh unit usaha, yaitu Braincore, Megalogic, Bizzagi, Omniflow, Orvix, Revolta, dan Ironline. Salah satu cara mengenali hubungan mereka adalah mengikuti nama Braincore dari situs grup ke portofolio Bizzagi, lalu melihat ke mana Braincore sendiri mengarahkan pengunjungnya.
 
 Coba buka [portofolio Bizzagi](https://bizzagi.com/#portfolio). Di antara contoh pekerjaan agensi itu ada nama Braincore dengan keterangan *Social media content*. Jika Anda baru mengenal kedua nama tersebut, bagaimana cara mengetahui bahwa mereka berada dalam satu grup? Apakah semua nama lain di halaman itu juga merupakan unit usaha?
 
@@ -21,7 +22,7 @@ Di portofolio tadi, keterangan di bawah nama Braincore menjelaskan jenis karya y
 
 Di sana, [Bizzagi](/unit/bizzagi) dan [Braincore](/unit/braincore) masing-masing memiliki entri sendiri. Grup menjelaskan peran Bizzagi dalam pemasaran digital dan cakupan kerja Braincore dalam konsultasi AI, pengembangan model, serta perangkat IoT.
 
-Coba lanjutkan dari arah sebaliknya. Di [beranda Braincore](https://braincore.id/), cari bagian “Jelajahi unit Algo Network”. Anda akan menemukan Bizzagi bersama Orvix, Omniflow, Revolta, dan Megalogic. Pengunjung yang pertama kali mengenal Braincore lewat layanan AI pun bisa menelusuri unit lain dari sana.
+Coba lanjutkan dari arah sebaliknya. Di [beranda Braincore](https://braincore.id/), cari bagian “Jelajahi unit Algo Network”. Anda akan menemukan Bizzagi bersama Orvix, Omniflow, Revolta, Megalogic, dan Ironline. Pengunjung yang pertama kali mengenal Braincore lewat layanan AI pun bisa menelusuri unit lain dari sana.
 
 Ketiga halaman ini berguna untuk orang yang sedang menulis profil perusahaan. Untuk kalimat tentang hubungan antarunit, rujuk daftar dari perusahaan induk. Untuk kalimat tentang karya yang ditampilkan salah satu unit, tautkan bagian portofolionya. Dengan begitu pembaca bisa memeriksa sendiri asal setiap keterangan.
 
@@ -45,8 +46,10 @@ Coba terapkan cara yang sama pada [Omniflow](/unit/omniflow). Di [situs ERP Omni
 
 Untuk layanan, ambil contoh [Revolta](/unit/revolta). Di [halaman layanan Revolta](https://revolta.id/), pengelolaan jaringan dan dukungan pengguna lewat helpdesk termasuk dalam layanan TI terkelola. Keduanya bisa dicatat terpisah bila orang yang menilai kebutuhan jaringan dan bantuan harian berbeda. Nama unitnya tetap sama.
 
+Lain halnya bila yang dinilai adalah pengujian penetrasi atau kesiapan ISO/IEC 27001. Catat kebutuhan itu di bawah [Ironline](/unit/ironline), unit keamanan siber yang bekerja terpisah dari Revolta sebagai pengelola TI harian.
+
 ## Catatan singkat untuk dibawa ke rapat
 
 Ke mana sebaiknya rekan Anda mengirim pertanyaan tentang Travens? Untuk melihat contoh tampilan aplikasi mobile, ia bisa mulai dari entri Travens Mobile di Megalogic. Untuk membahas penggunaan AI dalam pariwisata, ia bisa membawa halaman proyek Braincore.
 
-Bila Anda menyusun bahan pengenalan grup, [penjelasan tentang holding company teknologi](/blog/holding-company-teknologi) memberi konteks tentang perusahaan induk. [Profil enam unit bisnis Algo Network](/blog/unit-bisnis-algo-network) merangkum bidang kerja masing-masing. Lengkapi catatan Anda dengan tautan langsung ke karya, layanan, atau produk yang ingin dibicarakan. Dengan begitu, orang yang menerima catatan bisa membuka contoh yang sama tanpa perlu menebak maksud sebuah logo.
+Bila Anda menyusun bahan pengenalan grup, [penjelasan tentang holding company teknologi](/blog/holding-company-teknologi) memberi konteks tentang perusahaan induk. [Profil tujuh unit bisnis Algo Network](/blog/unit-bisnis-algo-network) merangkum bidang kerja masing-masing. Lengkapi catatan Anda dengan tautan langsung ke karya, layanan, atau produk yang ingin dibicarakan. Dengan begitu, orang yang menerima catatan bisa membuka contoh yang sama tanpa perlu menebak maksud sebuah logo.
