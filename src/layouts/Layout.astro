@@ -4,6 +4,7 @@ import { Font } from "astro:assets";
 import Footer from "../components/elements/Footer.astro";
 import Navbar from "../components/elements/Navbar.astro";
 import { businessUnits, group, unitOrganization } from "../data/businessUnits";
+import { defaultLang, langs, localize, other, t, type Lang } from "../i18n";
 import { ogImageSize } from "../lib/og-image";
 
 export interface Props {
@@ -13,22 +14,24 @@ export interface Props {
   ogType?: "website" | "article";
   ogImage?: string;
   ogImageAlt?: string;
-  lang?: "en" | "id";
+  lang?: Lang;
+  pair?: Record<Lang, string>;
   noindex?: boolean;
 }
 
-const defaultDescription = "Algo Network Indonesia is a Jakarta-based holding company whose units deliver AI, software, ERP, cloud, managed IT, cybersecurity and digital marketing solutions.";
-
+const { lang = "en", pair } = Astro.props;
+const text = t(lang);
 const {
   title,
-  description = defaultDescription,
+  description = text.site.description,
   canonical = "https://algonetwork.id/",
   ogType = "website",
   ogImage = "https://algonetwork.id/images/banner.png",
-  ogImageAlt = "Algo Network: one holding company, seven business units",
-  lang = "en",
+  ogImageAlt = text.site.ogImageAlt,
   noindex = false,
 } = Astro.props;
+const absolute = (path: string) => new URL(path, group.url).href;
+const switchTo = pair?.[other(lang)] ?? localize(other(lang), "/");
 
 const imageSize = await ogImageSize(ogImage, "https://algonetwork.id");
 ---
@@ -56,7 +59,12 @@ const imageSize = await ogImageSize(ogImage, "https://algonetwork.id");
     <meta name="robots" content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large"} />
 
     <!-- Open Graph / Facebook -->
+    {pair && langs.map((code) => <link rel="alternate" hreflang={code} href={absolute(pair[code])} />)}
+    {pair && <link rel="alternate" hreflang="x-default" href={absolute(pair[defaultLang])} />}
+
     <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content={text.locale} />
+    {pair && <meta property="og:locale:alternate" content={t(other(lang)).locale} />}
     <meta property="og:site_name" content="Algo Network Indonesia" />
     <meta property="og:url" content={canonical} />
     <meta
@@ -95,7 +103,7 @@ const imageSize = await ogImageSize(ogImage, "https://algonetwork.id");
       "@context": "https://schema.org",
       ...group,
       alternateName: ["Algo Network", "AlgoNetwork"],
-      description: "Perusahaan induk berbasis di Jakarta dengan unit usaha di bidang AI, pengembangan software, ERP, cloud, managed IT, keamanan siber, dan pemasaran digital.",
+      description: text.site.schemaDescription,
       logo: "https://algonetwork.id/logos/logo.png",
       address: {
         "@type": "PostalAddress",
@@ -110,7 +118,7 @@ const imageSize = await ogImageSize(ogImage, "https://algonetwork.id");
     })} />
   </head>
   <body>
-    <Navbar lang={lang} />
+    <Navbar lang={lang} switchTo={switchTo} />
     <slot />
     <Footer lang={lang} />
   </body>

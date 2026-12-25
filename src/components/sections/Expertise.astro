@@ -1,20 +1,15 @@
 ---
-const fields = [
-  "data and AI/ML solutions",
-  "digital marketing",
-  "software engineering",
-  "management consulting",
-  "media production",
-  "digital education",
-  "enterprise resource planning",
-];
+import { t, type Lang } from "../../i18n";
+
+const { lang } = Astro.props as { lang: Lang };
+const text = t(lang).home;
 ---
 
 <section id="features" class="wrap pt-24 lg:pt-40">
   <div class="max-w-[66rem] text-[clamp(1.875rem,1rem+3.6vw,4rem)]/[1.16] font-bold tracking-[-0.025em]">
-    <h2 class="inline text-slate">What we do:</h2>{" "}
+    <h2 class="inline text-slate">{text.fieldsTitle}</h2>{" "}
     <ul class="inline">
-      {fields.map((field) => <li class="inline">{field}</li>)}
+      {text.fields.map((field) => <li class="inline">{field}</li>)}
     </ul>
   </div>
 </section>

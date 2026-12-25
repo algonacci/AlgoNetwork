@@ -2,29 +2,30 @@
 import Globe from "../Globe.astro";
 import { businessUnits } from "../../data/businessUnits";
 import { getProfiles } from "../../data/profiles";
+import { t, type Lang } from "../../i18n";
 
-const profiles = await getProfiles();
+const { lang } = Astro.props as { lang: Lang };
+const text = t(lang).home;
+const profiles = await getProfiles(lang);
 const units = businessUnits.map((unit) => ({
   ...unit,
+  text: t(lang).units[unit.slug],
   profile: profiles.find((profile) => profile.unit.slug === unit.slug)?.path,
 }));
 ---
 
 <section class="stage wrap" data-stage>
   <div class="intro">
-    <h1 class="text-display">One holding company, seven business units</h1>
-    <p class="mt-6 max-w-[34rem] text-lg/relaxed text-mist">
-      Algo Network Indonesia is a technology holding company based in Jakarta. Our seven business units work in AI,
-      software development, ERP, cloud infrastructure, managed IT, cybersecurity and digital marketing.
-    </p>
-    <a href="#cta" class="btn mt-9">Contact us</a>
+    <h1 class="text-display">{text.heading}</h1>
+    <p class="mt-6 max-w-[34rem] text-lg/relaxed text-mist">{text.intro}</p>
+    <a href="#cta" class="btn mt-9">{text.contact}</a>
   </div>
 
   <div class="sphere"><Globe marks /></div>
 
   <div class="units" id="services">
-    <h2 class="text-title">Our business units</h2>
-    <p class="mt-3 text-mist">Read each unit's profile in Indonesian or visit its official website.</p>
+    <h2 class="text-title">{text.unitsTitle}</h2>
+    <p class="mt-3 text-mist">{text.unitsIntro}</p>
     <ul class="mt-10">
       {units.map((unit) => (
         <li class="unit" data-unit>
@@ -32,11 +33,11 @@ const units = businessUnits.map((unit) => ({
           <div class="min-w-0">
             <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
               <h3 class="text-3xl tracking-[-0.02em] sm:text-4xl">{unit.title}</h3>
-              <p class="text-mist">{unit.field}</p>
+              <p class="text-mist">{unit.text.field}</p>
             </div>
-            <p class="mt-3 max-w-[32rem] leading-relaxed text-mist">{unit.description}</p>
+            <p class="mt-3 max-w-[32rem] leading-relaxed text-mist">{unit.text.description}</p>
             <p class="mt-2 flex flex-wrap gap-x-7">
-              {unit.profile && <a href={unit.profile} class="link py-3 font-bold">Profil {unit.title}</a>}
+              {unit.profile && <a href={unit.profile} class="link py-3 font-bold">{text.profile(unit.title)}</a>}
               <a href={unit.businessUrl} class="link py-3">{new URL(unit.businessUrl).hostname}</a>
             </p>
           </div>

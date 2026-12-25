@@ -1,21 +1,22 @@
 ---
-import { getCollection } from "astro:content";
 import { businessUnits, group } from "../../data/businessUnits";
 import { getProfiles } from "../../data/profiles";
+import { blogLang, localize, t, type Lang } from "../../i18n";
+import { getPosts } from "../../lib/posts";
 
-const id = Astro.props.lang === "id";
-const posts = (await getCollection("blog"))
-  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime() || b.id.localeCompare(a.id))
-  .slice(0, 4)
-  .map((post) => ({ text: post.data.title, href: `/blog/${post.id}` }));
-const profiles = await getProfiles();
+const { lang } = Astro.props as { lang: Lang };
+const text = t(lang).footer;
+const profiles = await getProfiles(lang);
 const units = businessUnits.map((unit) => ({
   text: unit.title,
   href: profiles.find((profile) => profile.unit.slug === unit.slug)?.path ?? unit.businessUrl,
 }));
-const lists = [
-  { title: id ? "Unit usaha" : "Business units", items: units },
-  { title: id ? "Artikel terbaru" : "Latest articles", items: [...posts, { text: id ? "Semua artikel" : "All articles", href: "/blog" }] },
+const articles = lang === blogLang
+  ? [...(await getPosts()).slice(0, 4).map((post) => ({ text: post.data.title, href: `/blog/${post.id}` })), { text: text.allArticles, href: "/blog" }]
+  : [{ text: text.allArticles, href: "/blog", hreflang: blogLang }];
+const lists: { title: string; items: { text: string; href: string; hreflang?: string }[] }[] = [
+  { title: text.units, items: units },
+  { title: text.articles, items: articles },
 ];
 ---
 
@@ -23,10 +24,10 @@ const lists = [
   <div class="wrap">
     <div class="grid gap-12 sm:grid-cols-[1fr_2fr] lg:grid-cols-[2fr_1fr_2fr]">
       <div class="sm:col-span-2 lg:col-span-1">
-        <a href="/" class="inline-block">
+        <a href={localize(lang, "/")} class="inline-block">
           <img src="/logos/logo.png" alt={group.name} width="224" height="58" loading="lazy" />
         </a>
-        <address class="mt-6 leading-relaxed text-mist not-italic">
+        <address lang={lang === "id" ? undefined : "id"} class="mt-6 leading-relaxed text-mist not-italic">
           PT. ALGONACCI SOBAT NUSANTARA<br />
           Jl. Letjen S. Parman No. 28, Grogol Petamburan<br />
           Jakarta Barat, DKI Jakarta 11470
@@ -40,8 +41,8 @@ const lists = [
         <nav aria-label={title}>
           <h2 class="text-lg">{title}</h2>
           <ul class="mt-2">
-            {items.map(({ text, href }) => (
-              <li><a href={href} class="block py-2.5 text-mist decoration-signal decoration-2 underline-offset-4 hover:text-white hover:underline">{text}</a></li>
+            {items.map(({ text, href, hreflang }) => (
+              <li><a href={href} hreflang={hreflang} class="block py-2.5 text-mist decoration-signal decoration-2 underline-offset-4 hover:text-white hover:underline">{text}</a></li>
             ))}
           </ul>
         </nav>
