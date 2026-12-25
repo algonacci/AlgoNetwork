@@ -1,4 +1,8 @@
-# Algo Network Indonesia
+import type { APIRoute } from "astro";
+import { getPosts } from "../lib/posts";
+import { group } from "../data/businessUnits";
+
+const before = `# Algo Network Indonesia
 
 > Perusahaan induk berbasis di Jakarta dengan unit usaha di bidang AI, pengembangan software, ERP, cloud, managed IT, keamanan siber, dan pemasaran digital.
 
@@ -28,21 +32,17 @@
 - [Blog](https://algonetwork.id/blog)
 
 ## Artikel blog
+`;
 
-- [Uji AI untuk Sortir Buah di Gudang](https://algonetwork.id/blog/uji-ai-sortir-buah)
-- [Serah Terima Aplikasi Lewat Uji Mandiri](https://algonetwork.id/blog/serah-terima-aplikasi)
-- [Dari Iklan Pameran ke Jadwal Demo](https://algonetwork.id/blog/promosi-pameran-dan-jadwal-demo)
-- [Uji Kasir Sebelum Cabang Baru Buka](https://algonetwork.id/blog/kasir-cabang-baru)
-- [Saat Alamat di ERP Sulit Ditemukan](https://algonetwork.id/blog/erp-dan-api-wilayah)
-- [Holding company teknologi](https://algonetwork.id/blog/holding-company-teknologi)
-- [Unit bisnis Algo Network](https://algonetwork.id/blog/unit-bisnis-algo-network)
-- [Cloud dan Managed IT dalam Grup Teknologi](https://algonetwork.id/blog/cloud-dan-managed-it)
-- [Pengembangan Aplikasi dan ERP untuk Bisnis](https://algonetwork.id/blog/pengembangan-aplikasi-dan-erp)
-- [Braincore dan Megalogic, Unit AI dan Software](https://algonetwork.id/blog/unit-ai-dan-software)
-- [Bizzagi dan Peran Unit Digital Marketing](https://algonetwork.id/blog/bizzagi-unit-digital-marketing)
-- [Contoh Holding dengan Enam Brand Teknologi](https://algonetwork.id/blog/contoh-holding-brand-teknologi)
-
-## Profil resmi
+const after = `## Profil resmi
 
 - [Instagram](https://www.instagram.com/algonetwork)
 - [LinkedIn](https://www.linkedin.com/company/algo-network)
+`;
+
+export const GET: APIRoute = async () => {
+  const posts = (await getPosts()).map((post) => `- [${post.data.title}](${new URL(`/blog/${post.id}`, group.url).href})`);
+  return new Response(`${before}\n${posts.join("\n")}\n\n${after}`, {
+    headers: { "Content-Type": "text/plain; charset=utf-8" },
+  });
+};
