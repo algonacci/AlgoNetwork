@@ -14,7 +14,7 @@ export const businessUnits = [
     name: "Braincore.id",
     iconSrc: "/logos/Braincore.png",
     businessUrl: "https://braincore.id",
-    englishUrl: "https://braincore.id",
+    englishUrl: "https://braincore.id/en",
   },
   {
     slug: "megalogic",
