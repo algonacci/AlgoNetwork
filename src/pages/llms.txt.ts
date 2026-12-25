@@ -1,6 +1,8 @@
 import type { APIRoute } from "astro";
 import { getPosts } from "../lib/posts";
 import { group } from "../data/businessUnits";
+import { getProfiles } from "../data/profiles";
+import { t } from "../i18n";
 
 const before = `# Algo Network Indonesia
 
@@ -30,8 +32,6 @@ const before = `# Algo Network Indonesia
 
 - [Beranda dan unit usaha](https://algonetwork.id/)
 - [Blog](https://algonetwork.id/blog)
-
-## Artikel blog
 `;
 
 const after = `## Profil resmi
@@ -41,8 +41,10 @@ const after = `## Profil resmi
 `;
 
 export const GET: APIRoute = async () => {
-  const posts = (await getPosts()).map((post) => `- [${post.data.title}](${new URL(`/blog/${post.id}`, group.url).href})`);
-  return new Response(`${before}\n${posts.join("\n")}\n\n${after}`, {
+  const link = (title: string, path: string) => `- [${title}](${new URL(path, group.url).href})`;
+  const english = [link(t("en").home.heading, "/en"), ...(await getProfiles("en")).map(({ entry, path }) => link(entry.data.title, path))];
+  const posts = (await getPosts()).map((post) => link(post.data.title, `/blog/${post.id}`));
+  return new Response(`${before}\n## English pages\n\n${english.join("\n")}\n\n## Artikel blog\n\n${posts.join("\n")}\n\n${after}`, {
     headers: { "Content-Type": "text/plain; charset=utf-8" },
   });
 };
