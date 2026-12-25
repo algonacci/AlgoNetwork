@@ -1,5 +1,6 @@
 ---
 import "../styles/tailwind.css";
+import { Font } from "astro:assets";
 import Footer from "../components/elements/Footer.astro";
 import Navbar from "../components/elements/Navbar.astro";
 import { businessUnits, group, unitOrganization } from "../data/businessUnits";
@@ -33,7 +34,7 @@ const imageSize = await ogImageSize(ogImage, "https://algonetwork.id");
 ---
 
 <!DOCTYPE html>
-<html lang={lang} class="dark">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -41,10 +42,8 @@ const imageSize = await ogImageSize(ogImage, "https://algonetwork.id");
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <Font cssVariable="--font-raleway" preload={[{ style: "normal" }]} />
+    <meta name="theme-color" content="#030712" />
 
     <!-- Primary Meta Tags -->
     <title>{title}</title>
@@ -110,44 +109,9 @@ const imageSize = await ogImageSize(ogImage, "https://algonetwork.id");
       subOrganization: businessUnits.map(unitOrganization),
     })} />
   </head>
-  <body class="overflow-hidden overflow-y-auto bg-body">
+  <body>
     <Navbar lang={lang} />
     <slot />
     <Footer lang={lang} />
   </body>
-  <style is:global>
-    :root {
-      --color-bg: 255 255 255;
-      --color-border: 255 255 255;
-      --color-box: 255 255 255;
-      --box-border: 229 231 235;
-      --box-sd: 226 232 240 / 0.5;
-      --heading-1: 23 37 84;
-      --heading-2: 31 41 55;
-      --heading-3: 55 65 81;
-    }
-
-    .dark {
-      --color-bg: 3 7 18;
-      --color-box: 17 24 39;
-      --box-border: 243 244 246/0.1;
-      --box-sd: transparent;
-
-      --heading-1: 255 255 255;
-      --heading-2: 243 244 246;
-      --heading-3: 209 213 219;
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-      html { scroll-behavior: smooth; }
-    }
-    body {
-      overflow-wrap: anywhere;
-    }
-
-    :is(a, button):focus-visible {
-      outline: 3px solid #fdba74;
-      outline-offset: 4px;
-    }
-  </style>
 </html>

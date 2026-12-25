@@ -1,7 +1,4 @@
 ---
-import BtnLink from "../shared/BtnLink.astro";
-import Container from "../shared/Container.astro";
-import Navitem from "../shared/Navitem.astro";
 
 const id = Astro.props.lang === "id";
 const navItems = [
@@ -14,24 +11,26 @@ const navItems = [
 ---
 
 <header class="absolute inset-x-0 top-0 z-50 py-6">
-  <Container>
-    <nav data-site-nav aria-label={id ? "Utama" : "Main"} class="flex items-center justify-between gap-4 lg:gap-8 relative">
+  <div class="wrap">
+    <nav data-site-nav aria-label={id ? "Utama" : "Main"} class="relative flex items-center justify-between gap-6">
       <a href="/" class="min-w-0">
-        <img src="/logos/logo.png" alt="Algo Network Indonesia" width="224" height="58" class="w-56 h-auto" />
+        <img src="/logos/logo.png" alt="Algo Network Indonesia" width="224" height="58" class="h-auto w-48 sm:w-56" />
       </a>
       <button type="button" aria-expanded="false" aria-controls="menu"
-        class="peer min-h-11 shrink-0 px-3 text-heading-1 hover:text-primary border border-slate-500 rounded-md lg:hidden">
+        class="peer min-h-11 shrink-0 cursor-pointer rounded-md border border-rule px-4 font-bold hover:border-white lg:hidden">
         Menu
       </button>
-      <div id="menu" class="hidden peer-aria-expanded:flex absolute w-full top-full bg-body py-5 flex-col
-        lg:static lg:flex lg:w-auto lg:flex-row lg:items-center lg:py-0 lg:gap-8">
-        <ul class="lg:flex lg:gap-5 text-heading-2">
-          {navItems.map((item) => <Navitem {...item} />)}
+      <div id="menu" class="absolute inset-x-0 top-full mt-4 hidden max-h-[calc(100dvh-7rem)] flex-col overflow-y-auto border-y border-rule bg-night py-4 peer-aria-expanded:flex
+        lg:static lg:mt-0 lg:flex lg:max-h-none lg:flex-row lg:items-center lg:gap-8 lg:overflow-visible lg:border-0 lg:bg-transparent lg:py-0">
+        <ul class="lg:flex lg:gap-7">
+          {navItems.map(({ href, text }) => (
+            <li><a href={href} class="block py-3 decoration-signal decoration-2 underline-offset-8 hover:underline">{text}</a></li>
+          ))}
         </ul>
-        <BtnLink text={id ? "Hubungi grup" : "Contact us"} href="/#cta" className="flex justify-center" variant="primary" />
+        <a href="/#cta" class="btn mt-3 lg:mt-0">{id ? "Hubungi grup" : "Contact us"}</a>
       </div>
     </nav>
-  </Container>
+  </div>
 </header>
 
 <script>
@@ -56,9 +55,3 @@ const navItems = [
     });
   }
 </script>
-
-<style>
-  @media (max-width: 1023px) {
-    #menu { max-height: calc(100dvh - 6rem); overflow-y: auto; padding-inline: 0.5rem; }
-  }
-</style>
