@@ -1,33 +1,45 @@
 ---
+import { blogLang, localize, other, t, type Lang } from "../../i18n";
 
-const id = Astro.props.lang === "id";
+interface Props {
+  lang: Lang;
+  switchTo: string;
+}
+
+const { lang, switchTo } = Astro.props;
+const text = t(lang).nav;
+const next = other(lang);
 const navItems = [
-  { href: "/", text: id ? "Beranda" : "Home" },
-  { href: "/#services", text: id ? "Unit usaha" : "Business units" },
-  { href: "/#about-us", text: id ? "Tentang kami" : "About us" },
-  { href: "/#features", text: id ? "Bidang usaha" : "Expertise" },
-  { href: "/blog", text: "Blog" },
+  { href: localize(lang, "/"), text: text.home },
+  { href: localize(lang, "/#services"), text: text.units },
+  { href: localize(lang, "/#about-us"), text: text.about },
+  { href: localize(lang, "/#features"), text: text.expertise },
+  ...(lang === blogLang ? [{ href: "/blog", text: text.blog }] : []),
 ];
 ---
 
 <header class="absolute inset-x-0 top-0 z-50 py-6">
   <div class="wrap">
-    <nav data-site-nav aria-label={id ? "Utama" : "Main"} class="relative flex items-center justify-between gap-6">
-      <a href="/" class="min-w-0">
+    <nav data-site-nav aria-label={text.label} class="relative flex items-center justify-between gap-6">
+      <a href={localize(lang, "/")} class="min-w-0">
         <img src="/logos/logo.png" alt="Algo Network Indonesia" width="224" height="58" class="h-auto w-48 sm:w-56" />
       </a>
       <button type="button" aria-expanded="false" aria-controls="menu"
         class="peer min-h-11 shrink-0 cursor-pointer rounded-md border border-rule px-4 font-bold hover:border-white lg:hidden">
-        Menu
+        {text.menu}
       </button>
       <div id="menu" class="absolute inset-x-0 top-full mt-4 hidden max-h-[calc(100dvh-7rem)] flex-col overflow-y-auto border-y border-rule bg-night py-4 peer-aria-expanded:flex
-        lg:static lg:mt-0 lg:flex lg:max-h-none lg:flex-row lg:items-center lg:gap-8 lg:overflow-visible lg:border-0 lg:bg-transparent lg:py-0">
-        <ul class="lg:flex lg:gap-7">
+        lg:static lg:mt-0 lg:flex lg:max-h-none lg:flex-row lg:items-center lg:gap-6 lg:overflow-visible lg:border-0 lg:bg-transparent lg:py-0 xl:gap-8">
+        <ul class="lg:flex lg:gap-5 xl:gap-7">
           {navItems.map(({ href, text }) => (
             <li><a href={href} class="block py-3 decoration-signal decoration-2 underline-offset-8 hover:underline">{text}</a></li>
           ))}
         </ul>
-        <a href="/#cta" class="btn mt-3 lg:mt-0">{id ? "Hubungi grup" : "Contact us"}</a>
+        <a href={localize(lang, "/#cta")} class="btn mt-3 lg:mt-0">{text.contact}</a>
+        <a href={switchTo} hreflang={next} lang={next} class="mt-3 block py-3 decoration-signal decoration-2 underline-offset-8 hover:underline lg:mt-0 lg:min-w-6 lg:text-center">
+          <span class="lg:sr-only">{t(next).name}</span>
+          <span aria-hidden="true" class="max-lg:hidden">{t(next).code}</span>
+        </a>
       </div>
     </nav>
   </div>

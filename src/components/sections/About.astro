@@ -1,32 +1,34 @@
 ---
 import { businessUnits } from "../../data/businessUnits";
+import { t, type Lang } from "../../i18n";
 
+const { lang } = Astro.props as { lang: Lang };
+const text = t(lang).home;
 const figures = [
-  ["Business units", businessUnits.length],
-  ["Projects", "100+"],
-  ["Uptime guarantee", "99.9%"],
-  ["Years", Math.max(new Date().getFullYear() - 2023, 0)],
+  [text.figures.units, businessUnits.length],
+  [text.figures.projects, "100+"],
+  [text.figures.uptime, "99.9%"],
+  [text.figures.years, Math.max(new Date().getFullYear() - 2023, 0)],
 ];
 ---
 
 <section id="about-us" class="wrap grid gap-y-12 pt-24 lg:grid-cols-2 lg:gap-x-16 lg:pt-40">
   <div>
-    <h2 class="text-title">About Algo Network</h2>
+    <h2 class="text-title">{text.aboutTitle}</h2>
     <p class="mt-6 max-w-[34rem] text-lg/relaxed text-slate">
-      Algo Network is the trading name of PT. Algonacci Sobat Nusantara, the company behind all seven units. Each unit
-      has its own field and its own website.
+      {text.aboutBefore}<span lang="id">PT. Algonacci Sobat Nusantara</span>{text.aboutAfter}
     </p>
     <dl class="mt-12 max-w-[34rem] space-y-9">
       <div>
-        <dt class="font-bold">Vision</dt>
+        <dt class="font-bold">{text.vision}</dt>
         <dd class="mt-2 text-xl/relaxed sm:text-2xl/snug">
-          Pioneering innovation in technology solutions to forge a brighter and more interconnected future
+          {text.visionText}
         </dd>
       </div>
       <div>
-        <dt class="font-bold">Mission</dt>
+        <dt class="font-bold">{text.mission}</dt>
         <dd class="mt-2 text-xl/relaxed sm:text-2xl/snug">
-          Technology-enabled business empowerment, value creation via innovation, and dedication
+          {text.missionText}
         </dd>
       </div>
     </dl>

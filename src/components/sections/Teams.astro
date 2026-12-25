@@ -1,4 +1,6 @@
 ---
+import { t, type Lang } from "../../i18n";
+
 const team = [
   { name: "Eric Julianto", position: "Director", image: "eric.jpeg" },
   { name: "Denis Setiawan", position: "Product Officer", image: "denis.webp" },
@@ -11,14 +13,17 @@ const team = [
   { name: "Abadi Suryo", position: "Innovation Officer", image: "abadi.webp" },
   { name: "Alfizdiana Sholikhah", position: "Business Officer", image: "alfiz.webp" },
 ];
+
+const { lang } = Astro.props as { lang: Lang };
+const text = t(lang).home;
 ---
 
 <section class="wrap py-24 lg:py-40">
-  <h2 class="text-title">The team behind Algo Network</h2>
+  <h2 class="text-title">{text.teamTitle}</h2>
   <ul class="mt-10 grid grid-cols-2 gap-x-4 gap-y-9 sm:grid-cols-3 lg:mt-14 lg:grid-cols-5 lg:gap-x-6 lg:gap-y-14">
     {team.map(({ name, position, image }) => (
       <li>
-        <img src={`/images/teams/${image}`} alt={`Portrait of ${name}`} width="600" height="600" loading="lazy" decoding="async"
+        <img src={`/images/teams/${image}`} alt={text.portrait(name)} width="600" height="600" loading="lazy" decoding="async"
           class="aspect-square w-full rounded-md object-cover grayscale" />
         <h3 class="mt-4 text-lg/snug">{name}</h3>
         <p class="mt-1 text-slate">{position}</p>

@@ -1,10 +1,8 @@
 ---
-import { getCollection } from "astro:content";
+import { getPosts } from "../../lib/posts";
 import Layout from "../../layouts/Layout.astro";
 
-const posts = (await getCollection("blog")).sort(
-  (a, b) => b.data.date.getTime() - a.data.date.getTime() || b.id.localeCompare(a.id)
-);
+const posts = await getPosts();
 
 const formatDate = (date: Date) =>
   date.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
@@ -33,7 +31,7 @@ const coverSrcSet = (url: string) =>
 
     <section aria-label="Daftar artikel" class="on-paper">
       <div class="wrap py-14 lg:py-24">
-        <a href={`/blog/${latest.id}`} aria-labelledby={`title-${latest.id}`} class="group grid gap-x-16 gap-y-7 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-end">
+        <a href={`/blog/${latest.id}`} aria-labelledby={`date-${latest.id} title-${latest.id} desc-${latest.id}`} class="group grid gap-x-16 gap-y-7 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-end">
           {latest.data.cover && (
             <img
               src={coverSrc(latest.data.cover, 1200)}
@@ -47,21 +45,21 @@ const coverSrcSet = (url: string) =>
             />
           )}
           <div>
-            <time class="text-slate" datetime={latest.data.date.toISOString().slice(0, 10)}>{formatDate(latest.data.date)}</time>
+            <time id={`date-${latest.id}`} class="text-slate" datetime={latest.data.date.toISOString().slice(0, 10)}>{formatDate(latest.data.date)}</time>
             <h2 id={`title-${latest.id}`} class="text-title mt-3 decoration-signal decoration-[3px] underline-offset-[6px] group-hover:underline">{latest.data.title}</h2>
-            <p class="mt-4 text-lg/relaxed text-slate">{latest.data.description}</p>
+            <p id={`desc-${latest.id}`} class="mt-4 text-lg/relaxed text-slate">{latest.data.description}</p>
           </div>
         </a>
 
         <ul class="mt-16 border-b border-edge lg:mt-24">
           {older.map((post) => (
             <li class="border-t border-edge">
-              <a href={`/blog/${post.id}`} aria-labelledby={`title-${post.id}`}
+              <a href={`/blog/${post.id}`} aria-labelledby={`date-${post.id} title-${post.id} desc-${post.id}`}
                 class="group grid grid-cols-[minmax(0,1fr)_6rem] items-start gap-x-5 py-7 sm:grid-cols-[minmax(0,1fr)_11rem] lg:grid-cols-[10.5rem_minmax(0,1fr)_14rem] lg:gap-x-10 lg:py-9">
-                <time class="col-span-2 text-slate lg:col-span-1" datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time>
+                <time id={`date-${post.id}`} class="col-span-2 text-slate lg:col-span-1" datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time>
                 <div class="mt-2 lg:mt-0">
                   <h2 id={`title-${post.id}`} class="text-xl/snug decoration-signal decoration-2 underline-offset-4 group-hover:underline sm:text-2xl/snug">{post.data.title}</h2>
-                  <p class="mt-2.5 max-w-[60ch] leading-relaxed text-slate max-sm:hidden">{post.data.description}</p>
+                  <p id={`desc-${post.id}`} class="mt-2.5 max-w-[60ch] leading-relaxed text-slate max-sm:hidden">{post.data.description}</p>
                 </div>
                 {post.data.cover && (
                   <img

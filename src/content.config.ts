@@ -17,13 +17,20 @@ const blog = defineCollection({
   }),
 });
 
-const unit = defineCollection({
-  loader: glob({ pattern: "*.md", base: "./src/content/unit" }),
-  schema: z.object({
-    title: z.string().max(35),
-    description: z.string().max(155),
-    intro: z.string(),
-  }),
+const profile = z.object({
+  title: z.string().max(35),
+  description: z.string().max(155),
+  intro: z.string(),
 });
 
-export const collections = { blog, unit };
+const unit = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/unit" }),
+  schema: profile,
+});
+
+const unitEn = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/en/unit" }),
+  schema: profile,
+});
+
+export const collections = { blog, unit, unitEn };

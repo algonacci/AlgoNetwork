@@ -1,0 +1,31 @@
+---
+import type { GetStaticPaths } from "astro";
+import Layout from "../../layouts/Layout.astro";
+import Orbits from "../../components/sections/Orbits.astro";
+import Clients from "../../components/sections/Clients.astro";
+import About from "../../components/sections/About.astro";
+import Expertise from "../../components/sections/Expertise.astro";
+import Teams from "../../components/sections/Teams.astro";
+import Contact from "../../components/sections/Contact.astro";
+import { group } from "../../data/businessUnits";
+import { langs, localize, t, type Lang } from "../../i18n";
+
+export const getStaticPaths = (() =>
+  langs.map((lang) => ({ params: { lang: lang === "id" ? undefined : lang }, props: { lang } }))) satisfies GetStaticPaths;
+
+const { lang } = Astro.props as { lang: Lang };
+const pair = { id: localize("id", "/"), en: localize("en", "/") };
+---
+
+<Layout title={t(lang).home.title} canonical={new URL(pair[lang], group.url).href} {lang} {pair}>
+  <main>
+    <Orbits {lang} />
+    <div class="on-paper">
+      <Clients {lang} />
+      <About {lang} />
+      <Expertise {lang} />
+      <Teams {lang} />
+    </div>
+    <Contact {lang} />
+  </main>
+</Layout>

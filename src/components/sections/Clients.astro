@@ -1,15 +1,18 @@
 ---
-const clients = [
+import { t, type Lang } from "../../i18n";
+
+const { lang } = Astro.props as { lang: Lang };
+const clients: { image: string; name: string; url?: string; width: number; height: number; white?: boolean; local?: boolean }[] = [
   { image: "mayar.webp", name: "Mayar", url: "https://mayar.id", width: 227, height: 96 },
-  { image: "sukabumi.png", name: "Pemkot Sukabumi", url: "https://sukabumikota.go.id/", width: 108, height: 96 },
-  { image: "dinkes-dki.png", name: "Dinkes DKI", url: "https://dinkes.jakarta.go.id/", width: 115, height: 96 },
+  { image: "sukabumi.png", name: "Pemkot Sukabumi", local: true, url: "https://sukabumikota.go.id/", width: 108, height: 96 },
+  { image: "dinkes-dki.png", name: "Dinkes DKI", local: true, url: "https://dinkes.jakarta.go.id/", width: 115, height: 96 },
   { image: "souvia.webp", name: "Souvia", url: "https://www.souvia.co.id", width: 313, height: 96 },
   { image: "Optimaxx.png", name: "Optimaxx", url: "https://optimaxx.id/", width: 212, height: 48 },
   { image: "denaza-wordmark.webp", name: "Denaza", width: 300, height: 110 },
   { image: "YramaWidya.png", name: "Yrama Widya", url: "https://yrama-widya.co.id", width: 96, height: 96 },
   { image: "indotek.png", name: "IndotekAI", url: "https://indotek.ai", width: 96, height: 96 },
-  { image: "POLTEKAD.png", name: "Politeknik Angkatan Darat", url: "https://poltekad.ac.id", width: 99, height: 96 },
-  { image: "cep.webp", name: "Catur Elang Perkasa", url: "https://caturelang.com", width: 85, height: 96 },
+  { image: "POLTEKAD.png", name: "Politeknik Angkatan Darat", local: true, url: "https://poltekad.ac.id", width: 99, height: 96 },
+  { image: "cep.webp", name: "Catur Elang Perkasa", local: true, url: "https://caturelang.com", width: 85, height: 96 },
   { image: "onni.jpg", name: "Onni", url: "https://onni.co.id/", width: 96, height: 96 },
   { image: "orchid-florist.png", name: "Orchid Florist", url: "https://www.orchid-florist.com/", width: 70, height: 96 },
   { image: "whitecanvas.jpg", name: "Whitecanvas", url: "https://whitecanvas.id/", width: 96, height: 96 },
@@ -21,14 +24,14 @@ const clients = [
 ---
 
 <section class="wrap pt-20 lg:pt-32">
-  <h2 class="text-title max-w-2xl">Trusted by these companies and organizations</h2>
+  <h2 class="text-title max-w-2xl">{t(lang).home.clientsTitle}</h2>
   <ul class="mt-10 grid grid-cols-3 gap-x-6 gap-y-8 sm:grid-cols-4 lg:mt-14 lg:grid-cols-6 lg:gap-x-12 lg:gap-y-12">
-    {clients.map(({ image, name, url, width, height, white }) => {
+    {clients.map(({ image, name, url, width, height, white, local }) => {
       const Tag = url ? "a" : "div";
       return (
         <li>
           <Tag {...(url ? { href: url, target: "_blank", rel: "noopener noreferrer" } : {})} class="client">
-            <img src={`/clients/${image}`} alt={name} width={width} height={height} loading="lazy" decoding="async" class:list={{ white }} />
+            <img src={`/clients/${image}`} alt={name} lang={local && lang !== "id" ? "id" : undefined} width={width} height={height} loading="lazy" decoding="async" class:list={{ white }} />
           </Tag>
         </li>
       );
