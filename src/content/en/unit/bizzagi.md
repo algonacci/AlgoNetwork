@@ -2,6 +2,7 @@
 title: "Bizzagi and Digital Marketing"
 description: "Bizzagi is a digital marketing agency in Jakarta. Its services cover social media, Facebook and Instagram ads, SEO, design and website development."
 intro: "Bizzagi is a digital marketing agency in Jakarta and part of Algo Network Indonesia. Bizzagi helps business owners and marketing teams manage social media, prepare content, run ads on Facebook and Instagram, and develop websites."
+updated: 2026-12-25
 ---
 
 ## Customer questions as content material

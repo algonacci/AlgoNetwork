@@ -21,6 +21,7 @@ const profile = z.object({
   title: z.string().max(35),
   description: z.string().max(155),
   intro: z.string(),
+  updated: z.coerce.date(),
 });
 
 const unit = defineCollection({

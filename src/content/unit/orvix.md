@@ -2,6 +2,7 @@
 title: "Orvix Cloud dan AI Gateway"
 description: "Orvix menyediakan AI Gateway dan API data Indonesia untuk pengembang, serta layanan migrasi dan pengelolaan infrastruktur untuk perusahaan."
 intro: "Orvix adalah unit Algo Network Indonesia di bidang komputasi awan. Pengembang dapat memakai Orvix Cloud Platform secara mandiri untuk menghubungkan aplikasi dengan model AI dan data Indonesia. Perusahaan yang perlu memindahkan aplikasi atau mengelola server dapat membahas proyek infrastruktur langsung dengan tim Orvix."
+updated: 2026-12-15
 ---
 
 ## Mencoba model AI sebelum menghubungkannya ke aplikasi

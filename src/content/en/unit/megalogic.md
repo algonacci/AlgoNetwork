@@ -2,6 +2,7 @@
 title: "Megalogic, Web and Mobile Apps"
 description: "Megalogic builds web applications, mobile applications and landing pages for businesses. See portfolio examples and how to discuss integration needs."
 intro: "Megalogic is the software house within Algo Network Indonesia that builds web applications, mobile applications and landing pages for startups and businesses. The Megalogic team fits the software to the users' work, including when an application needs to connect to systems the company already uses."
+updated: 2026-12-25
 ---
 
 ## One service, reachable from several devices

@@ -2,6 +2,7 @@
 title: "Bizzagi dan Pemasaran Digital"
 description: "Bizzagi adalah agensi pemasaran digital di Jakarta. Layanannya mencakup media sosial, iklan Facebook dan Instagram, SEO, desain, dan pembuatan situs."
 intro: "Bizzagi adalah agensi pemasaran digital di Jakarta yang menjadi bagian dari Algo Network Indonesia. Bizzagi membantu pemilik usaha dan tim pemasaran mengelola media sosial, menyiapkan konten, memasang iklan di Facebook dan Instagram, serta mengembangkan situs web."
+updated: 2026-12-15
 ---
 
 ## Pertanyaan pelanggan sebagai bahan konten

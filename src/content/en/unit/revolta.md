@@ -2,6 +2,7 @@
 title: "Revolta and Managed IT Services"
 description: "Revolta manages networks, servers and technical support for businesses. Learn about its remote support, scheduled visits and data recovery services."
 intro: "Revolta is the Algo Network Indonesia unit that provides managed IT services. Revolta helps offices, schools, clinics, shops and warehouses manage the networks, servers and devices their staff use every day."
+updated: 2026-12-25
 ---
 
 ## When branch staff report a problem

@@ -2,6 +2,7 @@
 title: "Omniflow and Business ERP Modules"
 description: "Omniflow provides ERP for business operations. Learn about its sales, inventory, purchasing, accounting, point of sale and employee management modules."
 intro: "Omniflow is the Algo Network Indonesia unit that provides an enterprise resource planning (ERP) platform. Sales, warehouse, purchasing, finance and human resources teams can use Omniflow modules to manage their own work in one system."
+updated: 2026-12-25
 ---
 
 ## When stock in the shop starts running low

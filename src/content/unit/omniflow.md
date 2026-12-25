@@ -2,6 +2,7 @@
 title: "Omniflow dan Modul ERP Bisnis"
 description: "Omniflow menyediakan ERP untuk operasional bisnis. Kenali modul penjualan, persediaan, pembelian, akuntansi, kasir, dan pengelolaan karyawan."
 intro: "Omniflow adalah unit Algo Network Indonesia yang menyediakan platform perencanaan sumber daya perusahaan (ERP). Tim penjualan, gudang, pembelian, keuangan, dan sumber daya manusia dapat menggunakan modul Omniflow untuk mengelola pekerjaan masing-masing dalam satu sistem."
+updated: 2026-12-15
 ---
 
 ## Ketika stok di toko mulai menipis

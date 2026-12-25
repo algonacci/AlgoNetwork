@@ -2,6 +2,7 @@
 title: "Ironline dan Layanan Keamanan Siber"
 description: "Ironline menangani pengujian penetrasi, pemantauan ancaman, pengamanan cloud, serta kesiapan ISO/IEC 27001 dan UU PDP bagi bisnis dan institusi."
 intro: "Ironline adalah unit Algo Network Indonesia yang berfokus pada keamanan siber secara menyeluruh. Ironline terpisah dari Revolta yang mengelola TI harian, sehingga penilaian risiko dan pengujian keamanan dapat berjalan independen."
+updated: 2026-12-21
 ---
 
 ## Empat pilar layanan keamanan siber
