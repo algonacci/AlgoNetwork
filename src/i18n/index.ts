@@ -5,6 +5,7 @@ export type Dictionary = typeof id;
 export type Lang = "id" | "en";
 
 export const langs = ["id", "en"] as const satisfies readonly Lang[];
+export const privacyPaths = { id: "/privasi", en: "/en/privacy" };
 export const defaultLang: Lang = "en";
 export const blogLang: Lang = "id";
 

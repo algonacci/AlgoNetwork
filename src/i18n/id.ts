@@ -19,6 +19,31 @@ export const id = {
     blog: "Blog",
     contact: "Hubungi grup",
   },
+  privacy: {
+    "title": "Kebijakan privasi",
+    "description": "Cara Algo Network Indonesia mengukur kunjungan situs, menggunakan cookie Google Analytics, dan menerima pertanyaan melalui WhatsApp.",
+    "intro": "PT Algonacci Sobat Nusantara mengelola algonetwork.id dengan nama Algo Network Indonesia.",
+    "sections": [
+      [
+        "Apa yang kami ukur?",
+        "Kami memakai Google Analytics melalui Google Tag Manager untuk menghitung kunjungan halaman, klik tombol kontak, dan pengiriman formulir. Kami tidak mengirim isi formulir, pesan WhatsApp, atau angka yang Anda masukkan ke kalkulator ke Google Analytics."
+      ],
+      [
+        "Cookie dan penyimpanan data",
+        "Google Analytics memakai cookie bernama _ga untuk membedakan kunjungan. Kami menyimpan data peristiwa selama 14 bulan dan menonaktifkan fitur iklan. Untuk pengunjung di Wilayah Ekonomi Eropa, Inggris Raya, dan Swiss, pengukuran berjalan tanpa cookie analitik."
+      ],
+      [
+        "Cara menolak pengukuran",
+        "Anda bisa memasang pengaya Google di browser untuk menghentikan pengiriman data ke Google Analytics."
+      ],
+      [
+        "Kontak melalui WhatsApp",
+        "Tombol WhatsApp membuka percakapan di WhatsApp. Pesan yang Anda kirim mengikuti kebijakan privasi WhatsApp. Jika ada pertanyaan tentang data Anda, hubungi tim kami."
+      ]
+    ],
+    "optOut": "Unduh pengaya penonaktifan Google Analytics",
+    "contact": "Hubungi Algo Network"
+  },
   footer: {
     units: "Unit usaha",
     articles: "Artikel terbaru",

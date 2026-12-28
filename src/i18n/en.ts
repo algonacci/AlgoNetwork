@@ -21,6 +21,31 @@ export const en: Dictionary = {
     blog: "Blog",
     contact: "Contact us",
   },
+  privacy: {
+    "title": "Privacy policy",
+    "description": "How Algo Network Indonesia measures visits, uses Google Analytics cookies and handles enquiries sent through WhatsApp.",
+    "intro": "PT Algonacci Sobat Nusantara operates algonetwork.id under the name Algo Network Indonesia.",
+    "sections": [
+      [
+        "What do we measure?",
+        "We use Google Analytics through Google Tag Manager to count page visits, clicks on contact buttons and form submissions. We do not send form contents, WhatsApp messages or calculator inputs to Google Analytics."
+      ],
+      [
+        "Cookies and data retention",
+        "Google Analytics uses a cookie called _ga to distinguish visits. We keep event data for 14 months and disable advertising features. We measure visits from the European Economic Area, the UK and Switzerland without analytics cookies."
+      ],
+      [
+        "How to opt out",
+        "You can install a browser add-on from Google to stop your browser from sending data to Google Analytics."
+      ],
+      [
+        "Contact through WhatsApp",
+        "The WhatsApp button opens a chat in WhatsApp. Its privacy policy applies to messages you send. Contact our team if you have questions about your data."
+      ]
+    ],
+    "optOut": "Get the Google Analytics opt-out browser add-on",
+    "contact": "Contact Algo Network"
+  },
   footer: {
     units: "Business units",
     articles: "Articles",
