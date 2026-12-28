@@ -17,6 +17,7 @@ const completeSitemap = {
 };
 
 export default defineConfig({
+  markdown: { shikiConfig: { theme: "github-dark-default" } },
   vite: { plugins: [tailwindcss()] },
   integrations: [completeSitemap],
   fonts: [
