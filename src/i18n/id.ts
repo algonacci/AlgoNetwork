@@ -105,9 +105,10 @@ export const id = {
         "Aplikasi web dan mobile sesuai kebutuhan, landing page, serta integrasi dengan sistem CRM dan pengelolaan konten yang sudah dipakai.",
     },
     bizzagi: {
-      field: "Pemasaran digital",
-      profileField: "Pemasaran digital",
-      description: "Pemasaran digital untuk bisnis, termasuk pengelolaan media sosial, iklan, produksi konten, dan SEO.",
+      field: "Layanan digital & SEO",
+      profileField: "Layanan digital, web, SEO/GEO & iklan",
+      description:
+        "Platform Service-as-a-Software dengan 117 SKU layanan digital berharga terbuka: website, SEO & GEO, iklan media sosial, optimasi Shopee/marketplace, dan otomasi operasional.",
     },
     omniflow: {
       field: "ERP",

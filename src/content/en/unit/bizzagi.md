@@ -1,8 +1,8 @@
 ---
-title: "Bizzagi and Digital Marketing"
-description: "Bizzagi is a digital marketing agency in Jakarta. Its services cover social media, Facebook and Instagram ads, SEO, design and website development."
-intro: "Bizzagi is a digital marketing agency in Jakarta and part of Algo Network Indonesia. Bizzagi helps business owners and marketing teams manage social media, prepare content, run ads on Facebook and Instagram, and develop websites."
-updated: 2026-12-25
+title: "Bizzagi — Web, SEO/GEO & Ads"
+description: "Algo Network's Service-as-a-Software unit with 117 fixed-scope digital SKUs: websites, SEO & GEO, paid ads and marketplace optimization."
+intro: "Bizzagi is a Jakarta-based Service-as-a-Software unit and part of Algo Network Indonesia. Through 117 fixed-scope SKUs with transparent pricing, Bizzagi helps businesses launch company websites, SEO & GEO, Facebook/Instagram and Shopee ads, design and operational automation."
+updated: 2026-12-28
 ---
 
 ## Customer questions as content material

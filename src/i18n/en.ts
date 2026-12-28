@@ -107,9 +107,10 @@ export const en: Dictionary = {
         "Custom web and mobile applications, landing pages and integration with existing CRM and content management systems.",
     },
     bizzagi: {
-      field: "Digital marketing",
-      profileField: "Digital marketing",
-      description: "Digital marketing for businesses, including social media management, advertising, content production and SEO.",
+      field: "Digital services & SEO",
+      profileField: "Web, SEO/GEO, ads & digital ops",
+      description:
+        "Service-as-a-Software platform with 117 fixed-scope digital SKUs and transparent pricing: websites, SEO & GEO, paid ads, marketplace optimization and business automation.",
     },
     omniflow: {
       field: "ERP",
