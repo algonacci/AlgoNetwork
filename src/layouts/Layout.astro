@@ -121,5 +121,8 @@ const imageSize = await ogImageSize(ogImage, "https://algonetwork.id");
     <Navbar lang={lang} switchTo={switchTo} />
     <slot />
     <Footer lang={lang} />
+    <script>
+      import "../lib/pageEvents";
+    </script>
   </body>
 </html>
