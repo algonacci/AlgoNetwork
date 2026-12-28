@@ -53,10 +53,10 @@ export const id = {
     title: "Algo Network Indonesia | Grup Teknologi di Jakarta",
     heading: "Satu perusahaan induk, tujuh unit bisnis",
     intro:
-      "Algo Network Indonesia adalah perusahaan induk teknologi yang berbasis di Jakarta. Tujuh unit bisnis kami bergerak di bidang AI, pengembangan software, ERP, infrastruktur cloud, managed IT, keamanan siber, dan pemasaran digital.",
+      "Dari Jakarta, tim kami mengembangkan aplikasi dan sistem AI, menyediakan ERP, serta mengelola infrastruktur cloud, operasional TI, keamanan siber, dan pemasaran digital.",
     contact: "Hubungi kami",
     unitsTitle: "Unit bisnis kami",
-    unitsIntro: "Baca profil tiap unit atau kunjungi situs resminya.",
+
     profile: (unit: string) => `Profil ${unit}`,
     clientsTitle: "Dipercaya oleh perusahaan dan organisasi berikut",
     aboutTitle: "Tentang Algo Network",

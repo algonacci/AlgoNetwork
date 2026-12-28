@@ -55,10 +55,10 @@ export const en: Dictionary = {
     title: "Algo Network Indonesia | Technology Group in Jakarta",
     heading: "One holding company, seven business units",
     intro:
-      "Algo Network Indonesia is a technology holding company based in Jakarta. Our seven business units work in AI, software development, ERP, cloud infrastructure, managed IT, cybersecurity and digital marketing.",
+      "Based in Jakarta, our teams build software and AI systems, provide ERP software and manage cloud infrastructure, IT operations, cybersecurity and digital marketing.",
     contact: "Contact us",
     unitsTitle: "Our business units",
-    unitsIntro: "Read each unit's profile or visit its official website.",
+
     profile: (unit: string) => `${unit} profile`,
     clientsTitle: "Trusted by these companies and organizations",
     aboutTitle: "About Algo Network",
