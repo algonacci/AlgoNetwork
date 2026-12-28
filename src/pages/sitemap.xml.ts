@@ -2,7 +2,7 @@ import type { APIRoute } from "astro";
 import { getPosts } from "../lib/posts";
 import { group } from "../data/businessUnits";
 import { getProfiles } from "../data/profiles";
-import { langs, localize } from "../i18n";
+import { langs, localize, privacyPaths } from "../i18n";
 
 const homeUpdated = new Date("2026-12-25");
 
@@ -12,6 +12,7 @@ export const GET: APIRoute = async () => {
   const latestPost = new Date(Math.max(...posts.map(({ updated }) => updated.getTime())));
   const pages = [
     ...langs.map((lang) => ({ path: localize(lang, "/"), updated: homeUpdated, changefreq: "daily", priority: "1.00" })),
+    ...langs.map((lang) => ({ path: privacyPaths[lang], updated: new Date("2026-12-28"), changefreq: "yearly", priority: "0.40" })),
     ...profiles.map(({ path, entry }) => ({ path, updated: entry.data.updated, changefreq: "monthly", priority: "0.80" })),
     { path: "/blog", updated: latestPost, changefreq: "weekly", priority: "0.80" },
     ...posts.map((post) => ({ ...post, changefreq: "monthly", priority: "0.70" })),
