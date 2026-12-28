@@ -15,7 +15,7 @@ const before = `# Algo Network Indonesia
 - [Omniflow](https://omniflow.id/): ERP dan sistem manajemen bisnis.
 - [Orvix](https://orvix.id/): Cloud platform untuk developer dan layanan infrastruktur enterprise.
 - [Revolta](https://revolta.id/): Managed IT services.
-- [Bizzagi](https://bizzagi.com/): Digital marketing.
+- [Bizzagi](https://bizzagi.com/): Platform Service-as-a-Software (117 SKU layanan web, SEO & GEO, iklan, optimasi marketplace, dan operasional digital dengan harga terbuka).
 - [Ironline](https://ironline.id/): Keamanan siber menyeluruh (pentest, SOC/MDR, cloud hardening, ISO 27001, dan UU PDP).
 
 ## Profil unit dalam grup
@@ -25,7 +25,7 @@ const before = `# Algo Network Indonesia
 - [Omniflow dan Modul ERP Bisnis](https://algonetwork.id/unit/omniflow)
 - [Orvix Cloud dan AI Gateway](https://algonetwork.id/unit/orvix)
 - [Revolta dan Managed IT Services](https://algonetwork.id/unit/revolta)
-- [Bizzagi dan Pemasaran Digital](https://algonetwork.id/unit/bizzagi)
+- [Bizzagi — Web, SEO/GEO & Iklan](https://algonetwork.id/unit/bizzagi)
 - [Ironline dan Layanan Keamanan Siber](https://algonetwork.id/unit/ironline)
 
 ## Halaman penting
