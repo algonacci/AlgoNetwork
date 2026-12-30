@@ -25,7 +25,7 @@ const before = `# Algo Network Indonesia
 - [Omniflow dan Modul ERP Bisnis](https://algonetwork.id/unit/omniflow)
 - [Orvix Cloud dan AI Gateway](https://algonetwork.id/unit/orvix)
 - [Revolta dan Managed IT Services](https://algonetwork.id/unit/revolta)
-- [Bizzagi — Web, SEO/GEO & Iklan](https://algonetwork.id/unit/bizzagi)
+- [Bizzagi: Web, SEO/GEO & Iklan](https://algonetwork.id/unit/bizzagi)
 - [Ironline dan Layanan Keamanan Siber](https://algonetwork.id/unit/ironline)
 
 ## Halaman penting
