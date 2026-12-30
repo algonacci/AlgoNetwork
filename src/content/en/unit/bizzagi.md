@@ -1,5 +1,5 @@
 ---
-title: "Bizzagi — Web, SEO/GEO & Ads"
+title: "Bizzagi: Web, SEO/GEO & Ads"
 description: "Algo Network's Service-as-a-Software unit with 117 fixed-scope digital SKUs: websites, SEO & GEO, paid ads and marketplace optimization."
 intro: "Bizzagi is a Jakarta-based Service-as-a-Software unit and part of Algo Network Indonesia. Through 117 fixed-scope SKUs with transparent pricing, Bizzagi helps businesses launch company websites, SEO & GEO, Facebook/Instagram and Shopee ads, design and operational automation."
 updated: 2026-12-28
